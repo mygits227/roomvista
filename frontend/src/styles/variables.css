@@ -1,0 +1,125 @@
+/* ==========================================
+   ROOMVISTA - DESIGN SYSTEM VARIABLES
+   Premium Soft Interior Design SaaS UI
+========================================== */
+
+:root {
+  /* ========== PRIMARY COLORS ========== */
+  
+  /* Deep Blue-Purple - For contrast and emphasis */
+  --rv-dark-purple: #17213C;
+  --rv-dark-purple-alt: #20265A;
+  --rv-dark-navy: #0E1726;
+  
+  /* Primary Purple/Periwinkle - For UI elements */
+  --rv-primary: #5B5FEF;
+  --rv-primary-alt: #6366F1;
+  --rv-purple: #7C6CF6;
+  
+  /* Soft Lavender - For accents and backgrounds */
+  --rv-lavender: #E9E7FF;
+  --rv-lavender-light: #F0EDFF;
+  --rv-lavender-lighter: #F5F3FF;
+  --rv-lavender-subtle: #EEEBFF;
+  
+  /* Light Backgrounds */
+  --rv-bg-light: #F7F9FC;
+  --rv-bg-lighter: #F8F9FD;
+  --rv-bg-white: #FFFFFF;
+  
+  /* Soft Blue */
+  --rv-blue-soft: #EAF2FF;
+  --rv-blue-softer: #EEF5FF;
+  
+  /* Text Colors */
+  --rv-text: #172033;
+  --rv-text-dark: #25324A;
+  --rv-text-secondary: #64748B;
+  --rv-text-muted: #718096;
+  --rv-text-light: #94A3B8;
+  
+  /* Borders */
+  --rv-border: #DDE3F0;
+  --rv-border-light: #E2E6F0;
+  --rv-border-lighter: #E4E7F2;
+  
+  /* ========== COMPONENT-SPECIFIC ========== */
+  
+  /* Cards */
+  --rv-card-bg: rgba(255, 255, 255, 0.85);
+  --rv-card-border: 1px solid #E2E6F0;
+  --rv-card-shadow: 0 8px 30px rgba(37, 50, 74, 0.08);
+  --rv-card-radius: 18px;
+  
+  /* Buttons */
+  --rv-btn-primary-bg: linear-gradient(135deg, #5B5FEF, #7C6CF6);
+  --rv-btn-primary-hover-bg: linear-gradient(135deg, #6C5CE7, #8E7FFF);
+  --rv-btn-secondary-bg: #FFFFFF;
+  --rv-btn-secondary-color: #20265A;
+  --rv-btn-secondary-border: 1px solid #DDE3F0;
+  --rv-btn-radius: 12px;
+  
+  /* Forms */
+  --rv-input-bg: #FFFFFF;
+  --rv-input-border: 1px solid #DDE3F0;
+  --rv-input-focus-border: 1px solid #7C6CF6;
+  --rv-input-focus-shadow: 0 0 0 3px rgba(124, 108, 246, 0.12);
+  --rv-input-color: #172033;
+  --rv-input-placeholder: #94A3B8;
+  --rv-input-radius: 12px;
+  
+  /* Sidebar */
+  --rv-sidebar-bg: #FFFFFF;
+  --rv-sidebar-border: 1px solid #E2E6F0;
+  --rv-sidebar-hover-bg: #F5F3FF;
+  --rv-sidebar-active-bg: #EEEBFF;
+  --rv-sidebar-active-color: #5B5FEF;
+  --rv-sidebar-inactive-color: #64748B;
+  
+  /* Header */
+  --rv-header-bg: rgba(255, 255, 255, 0.92);
+  --rv-header-border: 1px solid rgba(255, 255, 255, 0.8);
+  --rv-header-shadow: 0 8px 30px rgba(62, 70, 130, 0.10);
+  --rv-header-text: #25324A;
+  --rv-header-active: #5B5FEF;
+  
+  /* ========== GRADIENTS ========== */
+  
+  /* Soft Background Gradient */
+  --rv-bg-gradient: linear-gradient(
+    135deg,
+    #F8F9FD,
+    #EEF2FF,
+    #F8F7FF
+  );
+  
+  /* Card Gradient (subtle lavender) */
+  --rv-card-gradient: linear-gradient(135deg, #FFFFFF, #F3F1FF);
+  
+  /* Button Primary Gradient */
+  --rv-btn-primary-gradient: linear-gradient(135deg, #5B5FEF, #7C6CF6);
+  
+  /* ========== TRANSITIONS ========== */
+  
+  --rv-transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --rv-transition-fast: 0.2s ease;
+  
+  /* ========== SPACING ========== */
+  
+  --rv-spacing-xs: 4px;
+  --rv-spacing-sm: 8px;
+  --rv-spacing-md: 16px;
+  --rv-spacing-lg: 24px;
+  --rv-spacing-xl: 32px;
+  --rv-spacing-2xl: 48px;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+  :root {
+    --rv-card-radius: 14px;
+    --rv-btn-radius: 10px;
+    --rv-input-radius: 10px;
+  }
+}

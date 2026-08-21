@@ -1,0 +1,1000 @@
+/* ==========================================================================
+   RoomVista - Ultra-Executive UI / UX Architecture
+   Theme: Dual-Tone Ambient Slate & Soft Architectural Glow
+   Layout: Balanced Compact-Left Content & Expanded Right Showcase
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* --- Reset & Smooth Engine Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F6F8FD;
+}
+
+/* Multi-layered Soft Ambient Gradient (Deep Slate meet Soft Pearl Cream) */
+body {
+  background: 
+    radial-gradient(circle at 80% 10%, rgba(108, 92, 231, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 15% 40%, rgba(0, 184, 148, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(234, 160, 35, 0.08) 0%, transparent 50%),
+    #F4F6FB;
+  background-attachment: fixed;
+  color: #0E1726;
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.home-page {
+  background: transparent !important;
+  width: 100%;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+
+  /* 1. Luminous Base: Vibrant but highly transparent so it breathes */
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(219, 202, 252, 0.75) 45%, /* Rich but bright lavender */
+    rgba(180, 219, 247, 0.935) 100% /* Bright sky cyan */
+  );
+  background-size: 200% 100%;
+  animation: gentleShimmer 8s infinite alternate ease-in-out;
+
+  /* 2. Heavy Blur for the premium frosted look */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  /* 3. The 3D Glass Edge (Solid white top, softer bottom) */
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-bottom-color: rgba(255, 255, 255, 0.4);
+  border-right-color: rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+
+  /* 4. The Magic: Inner white glow + soft purple outer shadow */
+  box-shadow: 
+    0 15px 35px -8px rgba(108, 92, 231, 0.25), /* Outer purple ambient glow */
+    0 5px 12px rgba(0, 0, 0, 0.04), /* Core lift */
+    inset 0 0 20px rgba(255, 255, 255, 0.8); /* Inner crystal light (CRUCIAL) */
+
+  margin-bottom: 40px;
+  /* position: sticky; */
+  top: 20px;
+  z-index: 100;
+}
+
+/* Subtle breathing effect for the vibrant colors */
+@keyframes gentleShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.logo {
+  width: 220px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-image: url("../assets/room-logo.png");
+  background-position: left center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+.menu ul {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Controlled gap to allow individual hover pill capsules */
+  list-style: none;
+}
+
+.menu li {
+  position: relative;
+}
+
+/* Base Navigation Link Styling */
+.menu a {
+  position: relative;
+  text-decoration: none;
+  color: #475569;
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  display: inline-block;
+  letter-spacing: 0.2px;
+  z-index: 1;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Glass Capsule Pill Glow on Hover */
+.menu a:hover {
+  color: #6C5CE7;
+  background: rgba(108, 92, 231, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 20px rgba(108, 92, 231, 0.12),
+    0 2px 6px rgba(108, 92, 231, 0.06),
+    inset 0 0 0 1px rgba(108, 92, 231, 0.2);
+}
+
+/* 2. Interactive Kinetic Indicator Bar */
+.menu a::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #6C5CE7, #00F2FE);
+  border-radius: 10px;
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 8px rgba(108, 92, 231, 0.6);
+}
+
+.menu a:hover::after {
+  width: 40%;
+}
+
+/* Active State Effect (Optional Class) */
+.menu a.active {
+  color: #6C5CE7;
+  background: rgba(108, 92, 231, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(108, 92, 231, 0.25);
+}
+
+.menu a.active::after {
+  width: 50%;
+}
+
+.login-btn {
+  background: #0E1726;
+  color: #FFFFFF !important;
+  border: none;
+  padding: 9px 28px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(14, 23, 38, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  background: #6C5CE7;
+  box-shadow: 0 10px 25px rgba(108, 92, 231, 0.35);
+}
+
+.login-btn a {
+  color: #FFFFFF !important;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   2. Ultra-Impact Hero Section (Smaller Left, Expanded Right Visual Stage)
+   ========================================================================== */
+/* ==========================================================================
+   1. Banner Left Section (Gaming Tech & Sleek Glass Aesthetics)
+   ========================================================================== */
+.banner {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  padding: 40px 0 80px 0;
+}
+
+.left { 
+  flex: 0.85; 
+}
+
+.right { 
+  flex: 1.15; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+}
+
+/* Glowing Cyber Pill Tag */
+/* Glowing Cyber Pill Tag */
+.left .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(
+    135deg, 
+    rgba(238, 230, 255, 0.9) 0%, 
+    rgba(220, 240, 255, 0.75) 100%
+  );
+  color: #6C5CE7;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 1);
+  margin-bottom: 22px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  box-shadow: 
+    0 8px 20px rgba(108, 92, 231, 0.15),
+    inset 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+/* Multi-Tone Executive Gradient Headline */
+.left h2 {
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 20px;
+  letter-spacing: -1.6px;
+  background: linear-gradient(135deg, #0E1726 0%, #1E293B 45%, #6C5CE7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.left .bp {
+  color: #64748B;
+  font-size: 16px;
+  line-height: 1.65;
+  margin-bottom: 32px;
+  max-width: 460px;
+}
+
+/* Feature Grid with Kinetic HUD Cards */
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.feature-card {
+  background: linear-gradient(
+    120deg, 
+    rgba(255, 255, 255, 0.845) 0%, 
+    rgba(242, 238, 255, 0.85) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-bottom-color: rgba(255, 255, 255, 0.4);
+  border-right-color: rgba(255, 255, 255, 0.4);
+  
+  padding: 14px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #0E1726;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  box-shadow: 
+    0 8px 20px rgba(14, 23, 38, 0.03),
+    inset 0 0 14px rgba(255, 255, 255, 0.8);
+    
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(180deg, #6C5CE7, #00F2FE);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+
+
+.feature-card:hover {
+  background: linear-gradient(
+    120deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(235, 243, 255, 0.95) 100%
+  );
+  transform: translateY(-4px);
+  box-shadow: 
+    0 14px 30px rgba(108, 92, 231, 0.18),
+    inset 0 0 20px rgba(255, 255, 255, 1);
+}
+
+/* High-Impact Action Buttons */
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+/* High-Impact Primary Button */
+.primary-btn {
+  background: linear-gradient(135deg, #0E1726 0%, #211951 100%);
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  box-shadow: 
+    0 12px 28px rgba(14, 23, 38, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: linear-gradient(135deg, #6C5CE7 0%, #4834D4 100%);
+  box-shadow: 
+    0 16px 40px rgba(108, 92, 231, 0.45),
+    0 0 25px rgba(108, 92, 231, 0.3);
+}
+
+/* Luminous Glass Secondary Button */
+.secondary-btn {
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.85) 0%, 
+    rgba(240, 238, 255, 0.9) 100%
+  );
+  backdrop-filter: blur(12px);
+  color: #0E1726;
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+  padding: 15px 32px;
+  border-radius: 100px;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 
+    0 8px 20px rgba(14, 23, 38, 0.04),
+    inset 0 0 14px rgba(255, 255, 255, 0.9);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.secondary-btn:hover {
+  background: linear-gradient(135deg, #6C5CE7 0%, #4834D4 100%);
+  border-color: transparent;
+  color: #FFFFFF !important;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(108, 92, 231, 0.35);
+}
+
+.secondary-btn a {
+  color: #0E1726;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+
+
+.secondary-btn:hover a {
+  color: #FFFFFF !important;
+}
+
+/* Gaming HUD-Style Pro Stats Section */
+.stats {
+  display: flex;
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(14, 23, 38, 0.08);
+}
+
+.stats > div {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 20px rgba(14, 23, 38, 0.03);
+  transition: all 0.3s ease;
+}
+
+.stats > div:hover {
+  background: #FFFFFF;
+  transform: translateY(-3px);
+  border-color: rgba(108, 92, 231, 0.3);
+  box-shadow: 0 12px 25px rgba(108, 92, 231, 0.12);
+}
+
+.stats h3 {
+  font-size: 32px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #0E1726 0%, #6C5CE7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2px;
+  letter-spacing: -1px;
+}
+
+.stats p {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Expanded Main Banner Frame (High Depth Glass Architectural Frame) */
+.main-image {
+  width: 100%;
+  height: 440px;
+  background-image: url("../assets/banner-pic3.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 32px;
+  border: 6px solid #FFFFFF;
+  box-shadow: 
+    0 24px 60px rgba(14, 23, 38, 0.12),
+    0 0 0 1px rgba(108, 92, 231, 0.15);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-image:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+.small-images {
+  display: flex;
+  gap: 16px;
+}
+
+.small {
+  flex: 1;
+  height: 140px;
+  border-radius: 22px;
+  border: 4px solid #FFFFFF;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 25px rgba(14, 23, 38, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.small:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 16px 35px rgba(108, 92, 231, 0.22);
+  border-color: #FFFFFF;
+}
+
+.one { background-image: url("../assets/bedroom.jpg"); }
+.two { background-image: url("../assets/kitchen.jpg"); }
+.three { background-image: url("../assets/luxury-room.jpg"); }
+
+/* ==========================================================================
+   3. Featured Designs Section (Redesigned with High-Performance Glass Cards)
+   ========================================================================== */
+.featured-designs { 
+  padding: 80px 0; 
+}
+
+.featured-designs h2, 
+.why-us h2, 
+.testimonials h2 {
+  font-size: 38px;
+  font-weight: 800;
+  color: #0E1726;
+  text-align: center;
+  margin-bottom: 4px;
+  letter-spacing: -1.2px;
+}
+
+.section-text, 
+.why-text, 
+.testimonial-text {
+  text-align: center;
+  color: #64748B;
+  max-width: 600px;
+  margin: 0 auto 30px auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.design-container { 
+  display: flex; 
+  gap: 28px; 
+}
+
+/* High-Impact Interactive Cards */
+/* High-Impact Interactive Glass Cards */
+.design-card {
+  flex: 1;
+  
+  /* Luminous Gradient with Percentage Stops */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(219, 237, 255, 0.85) 50%, /* Soft icy center */
+    rgba(242, 235, 255, 0.9) 100% /* Warm lavender edge */
+  );
+  
+  /* Glass Engine */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 28px;
+  overflow: hidden;
+  
+  /* 3D Glass Edge Frame */
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-bottom-color: rgba(255, 255, 255, 0.4);
+  border-right-color: rgba(255, 255, 255, 0.4);
+  
+  /* Inner Crystal Glow & Soft Outer Lift */
+  box-shadow: 
+    0 16px 36px -6px rgba(14, 23, 38, 0.05),
+    inset 0 0 24px rgba(255, 255, 255, 0.7);
+    
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.design-card:hover {
+  transform: translateY(-10px);
+  
+  /* Catch more light on hover */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(245, 250, 255, 0.95) 50%,
+    rgba(250, 245, 255, 1) 100%
+  );
+  
+  /* Ambient purple glow activates on hover */
+  box-shadow: 
+    0 24px 45px -8px rgba(108, 92, 231, 0.15),
+    0 0 20px rgba(108, 92, 231, 0.05),
+    inset 0 0 30px rgba(255, 255, 255, 0.9);
+}
+
+.design-card img { 
+  width: 100%; 
+  height: 240px; 
+  object-fit: cover; 
+  transition: transform 0.5s ease;
+}
+
+.design-card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content { 
+  padding: 28px; 
+}
+
+.card-content h3 { 
+  font-size: 20px; 
+  color: #0E1726; 
+  margin-bottom: 4px; 
+  font-weight: 700; 
+}
+
+.card-content p { 
+  color: #64748B; 
+  font-size: 14px; 
+  line-height: 1.6; 
+  margin-bottom: 12px; 
+}
+
+.card-content a { 
+  text-decoration: none; 
+  color: #6C5CE7; 
+  font-weight: 700; 
+  font-size: 14px; 
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.25s ease;
+}
+
+.card-content a:hover {
+  gap: 10px;
+}
+
+/* ==========================================================================
+   4. Why Choose Us Section
+   ========================================================================== */
+.why-us { 
+  padding: 80px 0; 
+}
+
+.why-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.why-card {
+  /* Soft pearl gradient fading into brand lavender */
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(242, 238, 255, 0.88) 60%,
+    rgba(235, 248, 255, 0.92) 100%
+  );
+  
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  
+  /* 3D Glass Edge Frame */
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-bottom-color: rgba(255, 255, 255, 0.4);
+  border-right-color: rgba(255, 255, 255, 0.4);
+  
+  padding: 44px 32px;
+  border-radius: 30px;
+  
+  /* Crystal Inner Glow */
+  box-shadow: 
+    0 12px 35px -5px rgba(14, 23, 38, 0.04),
+    inset 0 0 20px rgba(255, 255, 255, 0.8);
+    
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 
+    0 20px 40px -10px rgba(108, 92, 231, 0.18),
+    inset 0 0 25px rgba(255, 255, 255, 1);
+}
+.why-card .icon {
+  width: 68px;
+  height: 68px;
+  background: #F1EFFE;
+  color: #6C5CE7;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin-bottom: 26px;
+  transition: all 0.3s ease;
+}
+
+.why-card:hover .icon {
+  background: #0E1726;
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+.why-card h3 { 
+  font-size: 21px; 
+  font-weight: 700; 
+  color: #0E1726; 
+  margin-bottom: 10px; 
+}
+
+.why-card p { 
+  color: #64748B; 
+  font-size: 15px; 
+  line-height: 1.65; 
+}
+
+/* ==========================================================================
+   5. Testimonials Section
+   ========================================================================== */
+.testimonials {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px);
+  padding: 80px 40px;
+  border-radius: 38px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  margin: 70px 0;
+  box-shadow: 0 20px 45px rgba(14, 23, 38, 0.04);
+}
+
+.testimonial-container { 
+  display: flex; 
+  gap: 26px; 
+}
+.testimonial-card {
+  flex: 1;
+  
+  /* High-brightness glass for clean text readability */
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(250, 246, 255, 0.95) 45%,
+    rgba(240, 248, 255, 0.9) 100%
+  );
+  
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 28px;
+  padding: 38px 28px;
+  
+  /* 3D Glass Edge Frame */
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+  border-right-color: rgba(255, 255, 255, 0.5);
+  
+  /* Lift + Inner Light */
+  box-shadow: 
+    0 10px 30px rgba(14, 23, 38, 0.03),
+    inset 0 0 15px rgba(255, 255, 255, 0.9);
+    
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  /* Elegant ambient pop on hover */
+  box-shadow: 
+    0 18px 40px -8px rgba(108, 92, 231, 0.15),
+    inset 0 0 20px rgba(255, 255, 255, 1);
+}
+.testimonial-card img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border: 3px solid #F1EFFE;
+}
+
+.testimonial-card h3 { 
+  font-size: 19px; 
+  font-weight: 700; 
+  color: #0E1726; 
+  margin-bottom: 2px; 
+}
+
+.testimonial-card span { 
+  font-size: 12px; 
+  font-weight: 700; 
+  color: #6C5CE7; 
+  text-transform: uppercase; 
+  margin-bottom: 12px; 
+  letter-spacing: 0.8px; 
+}
+
+.testimonial-card .stars { 
+  color: #EAA023; 
+  font-size: 16px; 
+  margin-bottom: 16px; 
+  letter-spacing: 2px; 
+}
+
+.testimonial-card p { 
+  color: #475569; 
+  font-size: 14.5px; 
+  line-height: 1.65; 
+  font-style: italic; 
+}
+
+/* ==========================================================================
+   6. Call-to-Action (CTA) Section
+   ========================================================================== */
+.start-section { 
+  padding: 30px 0; 
+  width: 100%; 
+}
+
+.start-container {
+  background: url('../assets/cta-room.png') center/cover no-repeat;
+  border-radius: 36px;
+  padding: 90px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(14, 23, 38, 0.25);
+}
+
+.start-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(14, 23, 38, 0.816) 0%, rgba(30, 41, 59, 0.766) 100%);
+  z-index: 1;
+}
+
+.start-overlay { 
+  position: relative; 
+  z-index: 2; 
+  max-width: 760px; 
+  margin: 0 auto; 
+}
+
+.start-tag { 
+  color: #EAA023; 
+  font-size: 12px; 
+  font-weight: 800; 
+  letter-spacing: 1.8px; 
+  text-transform: uppercase; 
+  margin-bottom: 16px; 
+}
+
+.start-overlay h2 {
+  color: #FFFFFF;
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -0.8px;
+}
+
+.start-text { 
+  color: #E2E8F0; 
+  font-size: 16px; 
+  line-height: 1.65; 
+  margin: 0 auto 36px auto; 
+  max-width: 600px; 
+}
+
+.start-buttons { 
+  display: flex; 
+  justify-content: center; 
+  gap: 18px; 
+}
+
+.start-btn {
+  background: #6C5CE7;
+  color: #FFFFFF;
+  border: none;
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
+  transition: all 0.25s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  background: #5B4BC4;
+  box-shadow: 0 12px 30px rgba(108, 92, 231, 0.6);
+}
+
+.explore-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.explore-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   7. Footer Section
+   ========================================================================== */
+.footer {
+  background-color: #0E1726;
+  color: #FFFFFF;
+  padding: 55px 20px 32px 20px;
+  border-radius: 36px 36px 0 0;
+  margin-top: 60px;
+}
+
+.footer-container { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 32px; 
+}
+
+.footer-logo h2 { 
+  font-size: 24px; 
+  font-weight: 800; 
+}
+
+.footer-logo span { 
+  color: #EAA023; 
+}
+
+.footer-logo p { 
+  color: #94A3B8; 
+  font-size: 13px; 
+  margin-top: 6px; 
+}
+
+.footer-links { 
+  display: flex; 
+  gap: 30px; 
+}
+
+.footer-links a { 
+  color: #94A3B8; 
+  text-decoration: none; 
+  font-size: 14px; 
+  transition: color 0.2s; 
+}
+
+.footer-links a:hover { 
+  color: #FFFFFF; 
+}
+
+.footer-social { 
+  display: flex; 
+  gap: 16px; 
+}
+
+.footer-social a { 
+  color: #FFFFFF; 
+  text-decoration: none; 
+}
+
+.footer hr { 
+  border: none; 
+  border-top: 1px solid rgba(255, 255, 255, 0.1); 
+  margin-bottom: 24px; 
+}
+
+.copyright { 
+  text-align: center; 
+  color: #94A3B8; 
+  font-size: 13px; 
+}
+
+/* Responsive Rules */
+@media (max-width: 900px) {
+  .banner, 
+  .design-container, 
+  .why-container, 
+  .testimonial-container, 
+  .footer-container {
+    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+
+  .left, .right {
+    flex: 1;
+    width: 100%;
+  }
+
+  .main-image {
+    height: 320px;
+  }
+}

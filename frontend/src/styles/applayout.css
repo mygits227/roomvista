@@ -1,0 +1,148 @@
+/* ================= APP LAYOUT ================= */
+
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+    background: linear-gradient(135deg, #F8FAFF 0%, #F3F7FF 35%, #EEF2FA 100%);
+}
+
+/* ================= SIDEBAR ================= */
+.app-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 2px 15px;
+
+    /* overflow: hidden; */
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.94),
+        rgba(239,242,255,0.94)
+    );
+
+    border-right: 1px solid rgba(169, 194, 232, 0.8);
+
+    box-shadow:
+        inset -1px 0 0 rgba(108, 99, 232, 0.08);
+}
+/* ================= SIDEBAR LOGO ================= */
+
+.sidebar-logo {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 0 25px;
+    border-bottom: 1.4px solid rgba(169, 194, 232, 0.8);
+}
+
+.sidebar-logo img {
+    max-width: 190px;
+    max-height: 75px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-logo img:hover {
+    transform: scale(1.04);
+}
+
+/* ================= NAVIGATION ================= */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: p3x;
+    margin-top: 10px;
+    flex: 1;
+    overflow: visible;
+}
+/* ================= LINKS ================= */
+
+.sidebar-nav a {
+    padding: 15px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #53637d;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ================= HOVER ================= */
+
+.sidebar-nav a:hover {
+    background: rgba(108, 99, 232, 0.08);
+    color: #171B3D;
+    transform: translateX(5px);
+}
+
+/* ================= ACTIVE PAGE ================= */
+
+.sidebar-nav a.active {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #171B3D 0%, #35317A 45%, #6C63E8 100%);
+    border: 1px solid rgba(108, 99, 232, 0.18);
+    box-shadow: 0 10px 24px rgba(108, 99, 232, 0.18);
+}
+
+/* ==========================================
+   SIDEBAR LOGOUT
+========================================== */
+
+.sidebar-logout {
+    flex-shrink: 0;
+    margin-top: 10px;
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 14px 18px;
+
+    border: 1px solid rgba(169, 194, 232, 0.8);
+    border-radius: 14px;
+
+    background: linear-gradient(
+        180deg,
+        #FFFFFF,
+        #F4F6FF
+    );
+
+    color: #171B3D;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+.sidebar-logout:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #FFFFFF, #F3F1FF);
+    border-color: rgba(108, 99, 232, 0.3);
+    box-shadow: 0 8px 25px rgba(108, 99, 232, 0.12);
+}
+
+.sidebar-logout:active {
+    transform: translateY(0);
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.app-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
