@@ -156,7 +156,7 @@ const validateForm = () => {
 
         const response = await axios.post(
 
-            "http://localhost:3000/save-design",
+            "https://zealous-possibility-production-b1ef.up.railway.app/save-design",
 
             {
 
@@ -270,7 +270,7 @@ const submitHandler = async (e) => {
 
             const response = await axios.post(
 
-                "http://localhost:3000/add-room",
+                "https://zealous-possibility-production-b1ef.up.railway.app/add-room",
 
                 formData,
 
@@ -315,7 +315,7 @@ const submitHandler = async (e) => {
 
             const response = await axios.post(
 
-                "http://localhost:3000/find-room",
+                "https://zealous-possibility-production-b1ef.up.railway.app/find-room",
 
                 {
 
@@ -801,7 +801,7 @@ const submitHandler = async (e) => {
                                 >
 
                                     <img
-                                        src={`http://localhost:3000/uploads/${roomItem.room_image}`}
+                                        src={`https://zealous-possibility-production-b1ef.up.railway.app/uploads/${roomItem.room_image}`}
                                         alt={roomItem.room_name}
                                         className="result-image"
                                     />

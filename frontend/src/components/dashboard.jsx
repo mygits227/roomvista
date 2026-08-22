@@ -42,7 +42,7 @@ function Dashboard() {
                 const response =
                     await axios.get(
 
-                        "http://localhost:3000/dashboard-stats"
+                        "https://zealous-possibility-production-b1ef.up.railway.app/dashboard-stats"
 
                     );
 
@@ -578,7 +578,7 @@ function Dashboard() {
                                         <img
 
                                             src={
-                                                `http://localhost:3000/uploads/${room.room_image}`
+                                                `https://zealous-possibility-production-b1ef.up.railway.app/uploads/${room.room_image}`
                                             }
 
                                             alt={

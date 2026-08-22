@@ -37,7 +37,7 @@ function MyDesigns() {
             }
 
 
-            const response = await axios.get(`http://localhost:3000/my-designs/${user_id}` );
+            const response = await axios.get(`https://zealous-possibility-production-b1ef.up.railway.app/my-designs/${user_id}` );
 
 
             console.log("My Designs:",response.data );
@@ -118,7 +118,7 @@ function MyDesigns() {
 
         const response = await axios.delete(
 
-            `http://localhost:3000/delete-room/${room_id}`,
+            `https://zealous-possibility-production-b1ef.up.railway.app/delete-room/${room_id}`,
 
             {
 
@@ -274,7 +274,7 @@ function MyDesigns() {
                                         <img
 
                                             src={
-                                                `http://localhost:3000/uploads/${roomItem.room_image}`
+                                                `https://zealous-possibility-production-b1ef.up.railway.app/uploads/${roomItem.room_image}`
                                             }
 
                                             alt={roomItem.room_name}

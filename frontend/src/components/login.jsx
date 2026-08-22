@@ -26,7 +26,7 @@ function LoginPage() {
     e.preventDefault();
 
     try {
-      const res = await axios.post("http://localhost:3000/login", user);
+      const res = await axios.post("https://zealous-possibility-production-b1ef.up.railway.app/login", user);
 
       sessionStorage.setItem("user_id", res.data.u_id);
       sessionStorage.setItem("email", res.data.u_email);

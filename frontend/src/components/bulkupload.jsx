@@ -100,7 +100,7 @@ function BulkUpload() {
 
             const res = await axios.post(
 
-                "http://localhost:3000/bulk-upload-rooms",
+                "https://zealous-possibility-production-b1ef.up.railway.app/bulk-upload-rooms",
 
                 {
 

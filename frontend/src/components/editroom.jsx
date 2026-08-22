@@ -38,7 +38,7 @@ function EditRoom() {
 
             const response = await axios.get(
 
-                `http://localhost:3000/room/${id}`
+                `https://zealous-possibility-production-b1ef.up.railway.app/room/${id}`
 
             );
 
@@ -226,7 +226,7 @@ function EditRoom() {
 
             const response = await axios.put(
 
-                `http://localhost:3000/edit-room/${id}`,
+                `https://zealous-possibility-production-b1ef.up.railway.app/edit-room/${id}`,
 
                 formData,
 
@@ -805,7 +805,7 @@ function EditRoom() {
                                 <img
 
                                     src={
-                                        `http://localhost:3000/uploads/${room.room_image}`
+                                        `https://zealous-possibility-production-b1ef.up.railway.app/uploads/${room.room_image}`
                                     }
 
                                     alt="Room"

@@ -29,7 +29,7 @@ function Gallery() {
         try {
 
             const response = await axios.get(
-                `http://localhost:3000/gallery?page=${page}&limit=${limit}`
+                `https://zealous-possibility-production-b1ef.up.railway.app/gallery?page=${page}&limit=${limit}`
             );
 
 
@@ -215,7 +215,7 @@ function Gallery() {
                                             <img
 
                                                 src={
-                                                    `http://localhost:3000/uploads/${roomItem.room_image}`
+                                                    `https://zealous-possibility-production-b1ef.up.railway.app/uploads/${roomItem.room_image}`
                                                 }
 
                                                 alt={

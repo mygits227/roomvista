@@ -134,7 +134,7 @@ function RegisterPage() {
         };
 
         const res = await axios.post(
-            "http://localhost:3000/register",
+            "https://zealous-possibility-production-b1ef.up.railway.app/register",
             user
         );
 

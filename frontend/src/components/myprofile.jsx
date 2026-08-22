@@ -47,7 +47,7 @@ function MyAccount() {
             const response =
                 await axios.get(
 
-                    `http://localhost:3000/my-account/${user_id}`
+                    `https://zealous-possibility-production-b1ef.up.railway.app/my-account/${user_id}`
 
                 );
 
