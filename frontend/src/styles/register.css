@@ -1,0 +1,883 @@
+/* =========================================================
+   REGISTER PAGE
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Outfit", sans-serif;
+}
+
+body {
+  background: #090714;
+}
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.register-page {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+
+  position: relative;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  animation: backgroundZoom 18s ease-in-out infinite alternate;
+}
+
+
+/* Dark overlay */
+
+.register-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.35);
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   GLOWS
+   ========================================================= */
+
+.glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(140px);
+
+  pointer-events: none;
+
+  z-index: 2;
+
+  animation: floatGlow 18s ease-in-out infinite;
+}
+
+.glow-one {
+  width: 260px;
+  height: 260px;
+
+  top: 8%;
+  left: 10%;
+
+  background: #7b61ff;
+  opacity: 0.16;
+}
+
+.glow-two {
+  width: 300px;
+  height: 300px;
+
+  bottom: 6%;
+  right: 8%;
+
+  background: #9f67ff;
+  opacity: 0.11;
+}
+
+
+/* =========================================================
+   MAIN GLASS CARD
+   ========================================================= */
+
+.register-container {
+  position: relative;
+  z-index: 5;
+
+  width: min(95%, 1020px);
+
+  padding: 30px 34px 28px;
+
+  border-radius: 28px;
+
+  /* IMPORTANT:
+     Keep this transparent glass.
+     Do NOT use white background.
+  */
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.10),
+      rgba(94, 52, 150, 0.16)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+
+  box-shadow:
+    0 8px 32px rgba(31, 38, 135, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+
+  overflow: hidden;
+
+  animation: cardFade 0.8s ease;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+/* Glass shine */
+
+.register-container::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.03) 45%,
+      rgba(255, 255, 255, 0.01)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+.register-container:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.45),
+    0 0 45px rgba(123, 97, 255, 0.20);
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo-section {
+  text-align: center;
+
+  margin-bottom: 22px;
+}
+
+.logo-image {
+  width: 125px;
+  height: auto;
+
+  display: block;
+
+  margin: 0 auto 7px;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0 12px 25px
+      rgba(123, 97, 255, 0.35)
+    );
+
+  animation: logoFloat 5s ease-in-out infinite;
+
+  transition: transform 0.35s ease;
+}
+
+.logo-image:hover {
+  transform: scale(1.05);
+}
+
+
+.subtitle {
+  margin: 0 auto;
+
+  max-width: 600px;
+
+  color: #d9d3ee;
+
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.register-form {
+  display: grid;
+
+  /*
+    6-column grid gives us:
+
+    Full Name       = 3 columns
+    Email           = 3 columns
+
+    Password        = 1.5 columns
+    Confirm         = 1.5 columns
+    Phone           = 1.5 columns
+    City            = 1.5 columns
+
+    But because CSS grid needs equal units,
+    we use 12 columns below.
+  */
+
+  grid-template-columns:
+    repeat(12, 1fr);
+
+  column-gap: 16px;
+  row-gap: 17px;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   INPUT GROUP
+   ========================================================= */
+
+.input-group {
+  grid-column: span 3;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+/* First row:
+   Full Name + Email
+*/
+
+.wide-input {
+  grid-column: span 6;
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.input-group label {
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  margin-bottom: 7px;
+}
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.input-group input {
+  width: 100%;
+
+  height: 54px;
+
+  padding: 0 16px;
+
+  border-radius: 16px;
+
+  /*
+    THIS IS THE IMPORTANT GLASS COLOR.
+    It is NOT white.
+  */
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(173, 153, 220, 0.12)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  outline: none;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    0 6px 18px rgba(20, 10, 60, 0.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s ease;
+}
+
+
+/* Placeholder */
+
+.input-group input::placeholder {
+  color: rgba(230, 225, 245, 0.65);
+}
+
+
+/* Hover */
+
+.input-group input:hover {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.19),
+      rgba(173, 153, 220, 0.15)
+    );
+
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+
+/* Focus */
+
+.input-group input:focus {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.20),
+      rgba(135, 105, 210, 0.18)
+    );
+
+  border-color: #9877f9;
+
+  box-shadow:
+    0 0 20px rgba(156, 124, 255, 0.32),
+    inset 0 1px 2px rgba(255, 255, 255, 0.16);
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   VALIDATION ERROR
+   ========================================================= */
+
+.error-text {
+  margin-top: 5px;
+
+  color: #ff9db0;
+
+  font-size: 11px;
+
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   TERMS
+   ========================================================= */
+
+.checkbox-wrapper {
+  grid-column: 1 / -1;
+
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 1px;
+}
+
+
+.checkbox-group {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: #ded8ef;
+
+  font-size: 14px;
+}
+
+
+.checkbox-group input {
+  width: 18px;
+  height: 18px;
+
+  accent-color: #8b5cf6;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+}
+
+
+.checkbox-group label {
+  cursor: pointer;
+}
+
+
+.terms-error {
+  margin-left: 28px;
+}
+
+
+/* =========================================================
+   REGISTER BUTTON
+   ========================================================= */
+
+.register-btn {
+  grid-column: 1 / -1;
+
+  width: 100%;
+
+  height: 54px;
+
+  margin-top: 1px;
+
+  border: none;
+
+  border-radius: 16px;
+
+  color: #ffffff;
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  background:
+    linear-gradient(
+      135deg,
+      #5b3df5 0%,
+      #7c4dff 45%,
+      #a855f7 100%
+    );
+
+  box-shadow:
+    0 12px 30px
+    rgba(124, 77, 255, 0.40);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+
+.register-btn:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #6b46ff 0%,
+      #8b5cf6 45%,
+      #c084fc 100%
+    );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 18px 40px
+    rgba(124, 77, 255, 0.52);
+}
+
+
+.register-btn:active {
+  transform: scale(0.98);
+}
+
+
+/* =========================================================
+   LOGIN LINK
+   ========================================================= */
+
+.login-link {
+  text-align: center;
+
+  color: #c4bddb;
+
+  font-size: 14px;
+
+  margin-top: 16px;
+}
+
+
+.login-link a {
+  color: #a98cff;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  margin-left: 6px;
+
+  transition: color 0.3s ease;
+}
+
+
+.login-link a:hover {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes cardFade {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes floatGlow {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(35px, -30px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+
+@keyframes backgroundZoom {
+  from {
+    background-size: 100%;
+  }
+
+  to {
+    background-size: 108%;
+  }
+}
+
+
+@keyframes logoFloat {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .register-page {
+    padding: 25px 18px;
+
+    overflow-y: auto;
+  }
+
+  .register-container {
+    width: min(96%, 760px);
+
+    padding: 28px 24px;
+  }
+
+  /*
+     Keep original structure:
+
+     Full Name | Email
+
+     Password | Confirm
+     Phone    | City
+  */
+
+  .register-form {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+  }
+
+  .wide-input {
+    grid-column: span 1;
+  }
+
+  .input-group {
+    grid-column: span 1;
+  }
+
+  .checkbox-wrapper,
+  .register-btn {
+    grid-column: 1 / -1;
+  }
+
+  .input-group input {
+    height: 52px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .register-page {
+    min-height: 100dvh;
+
+    padding: 20px 14px;
+
+    align-items: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    animation: none;
+  }
+
+
+  .register-container {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 25px 19px;
+
+    border-radius: 23px;
+  }
+
+
+  .register-container::before {
+    border-radius: 23px;
+  }
+
+
+  .logo-section {
+    margin-bottom: 18px;
+  }
+
+
+  .logo-image {
+    width: 110px;
+  }
+
+
+  .subtitle {
+    font-size: 13px;
+
+    max-width: 300px;
+  }
+
+
+  /*
+     On mobile everything becomes one column.
+  */
+
+  .register-form {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+
+  .wide-input,
+  .input-group,
+  .checkbox-wrapper,
+  .register-btn {
+    grid-column: 1 / -1;
+  }
+
+
+  .input-group label {
+    font-size: 13px;
+  }
+
+
+  .input-group input {
+    height: 51px;
+
+    border-radius: 15px;
+
+    font-size: 14px;
+  }
+
+
+  .checkbox-group {
+    align-items: flex-start;
+
+    font-size: 12px;
+
+    line-height: 1.45;
+  }
+
+
+  .checkbox-group input {
+    width: 17px;
+    height: 17px;
+
+    min-width: 17px;
+  }
+
+
+  .terms-error {
+    margin-left: 25px;
+  }
+
+
+  .register-btn {
+    height: 51px;
+
+    font-size: 16px;
+
+    border-radius: 15px;
+  }
+
+
+  .login-link {
+    font-size: 13px;
+
+    margin-top: 14px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .register-page {
+    padding: 16px 10px;
+  }
+
+
+  .register-container {
+    padding: 22px 15px;
+
+    border-radius: 20px;
+  }
+
+
+  .register-container::before {
+    border-radius: 20px;
+  }
+
+
+  .logo-image {
+    width: 95px;
+  }
+
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+
+  .register-form {
+    gap: 11px;
+  }
+
+
+  .input-group label {
+    font-size: 12px;
+  }
+
+
+  .input-group input {
+    height: 47px;
+
+    padding: 0 12px;
+
+    border-radius: 13px;
+
+    font-size: 13px;
+  }
+
+
+  .input-group input::placeholder {
+    font-size: 12px;
+  }
+
+
+  .register-btn {
+    height: 47px;
+
+    border-radius: 13px;
+
+    font-size: 15px;
+  }
+
+
+  .login-link {
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+   ========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+  .register-container:hover {
+    transform: none;
+  }
+
+  .logo-image:hover {
+    transform: none;
+  }
+
+  .register-btn:hover {
+    transform: none;
+  }
+
+  .input-group input:hover {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(173, 153, 220, 0.12)
+      );
+  }
+}

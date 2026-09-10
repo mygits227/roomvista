@@ -148,22 +148,375 @@
     border-color: rgba(108, 99, 232, 0.3);
     transform: translateY(-2px);
 }
-
 /* ==========================================
-   MOBILE RESPONSIVE
+   BULK UPLOAD RESPONSIVE SYSTEM
 ========================================== */
 
-@media (max-width: 600px) {
+
+/* ==========================================
+   TABLET / SMALL LAPTOP
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .bulk-page {
+        padding: 40px 5%;
+    }
+
     .bulk-container {
-        padding: 35px 25px;
+        max-width: 620px;
+        padding: 45px;
+    }
+
+    .bulk-container h1 {
+        font-size: 36px;
+    }
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .bulk-page {
+        min-height: 100vh;
+        padding: 105px 5% 60px;
+    }
+
+    .bulk-container {
+        max-width: 600px;
+        padding: 40px;
+        border-radius: 22px;
+    }
+
+    .bulk-container h1 {
+        font-size: 34px;
+    }
+
+    .bulk-container p {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .file-input {
+        padding: 27px 18px;
+    }
+
+    .upload-btn {
+        padding: 14px;
+    }
+
+    .back-btn {
+        padding: 13px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .bulk-page {
+        padding: 95px 5% 55px;
+        align-items: flex-start;
+    }
+
+    .bulk-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 30px 25px;
         border-radius: 20px;
     }
 
     .bulk-container h1 {
         font-size: 30px;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
     }
 
     .bulk-container p {
         font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 27px;
     }
+
+    .file-input {
+        padding: 25px 16px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+    }
+
+    .file-input input {
+        font-size: 14px;
+    }
+
+    .file-input input::file-selector-button {
+        padding: 11px 17px;
+        margin-right: 10px;
+        font-size: 14px;
+    }
+
+    .upload-btn {
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 13px;
+    }
+
+    .back-btn {
+        padding: 13px;
+        font-size: 15px;
+        border-radius: 13px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .bulk-page {
+        padding: 82px 18px 50px;
+    }
+
+    .bulk-container {
+        padding: 25px 19px;
+        border-radius: 18px;
+    }
+
+    .bulk-container h1 {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .bulk-container p {
+        font-size: 13.5px;
+        margin-bottom: 24px;
+    }
+
+    .file-input {
+        padding: 21px 12px;
+        border-radius: 14px;
+    }
+
+    .file-input input {
+        font-size: 13px;
+    }
+
+    .file-input input::file-selector-button {
+        padding: 10px 14px;
+        margin-right: 8px;
+        font-size: 13px;
+        border-radius: 9px;
+    }
+
+    .upload-btn {
+        padding: 13px;
+        font-size: 15px;
+    }
+
+    .back-btn {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+}
+
+
+/* ==========================================
+   VERY SMALL PHONES
+========================================== */
+
+@media (max-width: 480px) {
+
+    .bulk-page {
+        padding: 78px 15px 45px;
+    }
+
+    .bulk-container {
+        padding: 22px 15px;
+        border-radius: 17px;
+    }
+
+    .bulk-container h1 {
+        font-size: 23px;
+    }
+
+    .bulk-container p {
+        font-size: 12.5px;
+        line-height: 1.55;
+    }
+
+    .file-input {
+        padding: 19px 10px;
+    }
+
+    .file-input input {
+        font-size: 12px;
+    }
+
+    .file-input input::file-selector-button {
+        display: block;
+        width: 100%;
+        margin: 0 0 10px;
+        padding: 10px 12px;
+        font-size: 12.5px;
+    }
+
+    .upload-btn {
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 12px;
+    }
+
+    .back-btn {
+        padding: 11px;
+        font-size: 13.5px;
+        border-radius: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL PHONES
+========================================== */
+
+@media (max-width: 380px) {
+
+    .bulk-page {
+        padding: 76px 12px 40px;
+    }
+
+    .bulk-container {
+        padding: 19px 13px;
+        border-radius: 16px;
+    }
+
+    .bulk-container h1 {
+        font-size: 21px;
+    }
+
+    .bulk-container p {
+        font-size: 12px;
+    }
+
+    .file-input {
+        padding: 17px 9px;
+    }
+
+    .file-input input::file-selector-button {
+        font-size: 12px;
+    }
+
+    .upload-btn {
+        padding: 11px;
+        font-size: 13.5px;
+    }
+
+    .back-btn {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE LANDSCAPE
+========================================== */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .bulk-page {
+        padding: 75px 5% 40px;
+        align-items: flex-start;
+    }
+
+    .bulk-container {
+        max-width: 650px;
+        padding: 30px 35px;
+    }
+
+    .bulk-container h1 {
+        font-size: 28px;
+    }
+
+    .bulk-container p {
+        margin-bottom: 22px;
+    }
+
+    .file-input {
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+}
+
+
+/* ==========================================
+   TOUCH DEVICES
+========================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .file-input:hover {
+        border-color: #6C63E8;
+        background: linear-gradient(
+            135deg,
+            #EEE9FF,
+            #EEF5FF
+        );
+    }
+
+    .file-input input::file-selector-button:hover {
+        transform: none;
+        box-shadow:
+            0 8px 20px
+            rgba(108, 99, 232, 0.18);
+    }
+
+    .upload-btn:hover {
+        transform: none;
+        box-shadow:
+            0 10px 24px
+            rgba(108, 99, 232, 0.2);
+    }
+
+    .back-btn:hover {
+        transform: none;
+        background:
+            linear-gradient(
+                180deg,
+                #FFFFFF,
+                #F4F6FF
+            );
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .file-input,
+    .file-input input::file-selector-button,
+    .upload-btn,
+    .back-btn {
+
+        transition: none;
+
+    }
+
 }

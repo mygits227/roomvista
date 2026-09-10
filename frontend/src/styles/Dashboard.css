@@ -1244,217 +1244,805 @@
 
 }
 
+/* =========================================================
+   DASHBOARD RESPONSIVE SYSTEM
+   Desktop design remains unchanged
+   ========================================================= */
 
-/* ==========================================================================
-   RESPONSIVE
-   ========================================================================== */
+
+/* =========================================================
+   LARGE TABLET
+   1100px and below
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard-page {
+        padding: 35px 5% 70px;
+    }
+
+    /* ---------- Hero ---------- */
+
+    .dashboard-hero {
+        gap: 28px;
+        padding: 42px 40px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-icon {
+        font-size: 100px;
+    }
+
+
+    /* ---------- Statistics ---------- */
+
+    .dashboard-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* ---------- Quick Actions ---------- */
+
+    .quick-actions {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* ---------- Recent Designs ---------- */
+
+    .recent-designs {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   900px and below
+   ========================================================= */
 
 @media (max-width: 900px) {
 
     .dashboard-page {
-
-        padding:
-            30px 5% 60px;
-
+        /*
+           AppLayout mobile/tablet header is fixed.
+           Extra top spacing prevents dashboard content
+           from going underneath the header.
+        */
+        padding: 105px 5% 60px;
     }
 
+
+    /* ---------- Hero ---------- */
 
     .dashboard-hero {
-
         padding: 38px 35px;
-
+        gap: 25px;
     }
-
 
     .dashboard-hero h1 {
-
         font-size: 35px;
-
     }
 
+    .dashboard-hero p {
+        max-width: 580px;
+        font-size: 15px;
+    }
 
     .hero-icon {
-
         font-size: 90px;
-
     }
 
+
+    /* ---------- Statistics ---------- */
+
+    .dashboard-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+    .stat-card {
+        min-width: 0;
+    }
+
+
+    /* ---------- Quick Actions ---------- */
+
+    .quick-actions {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+
+    /* ---------- Recent Designs ---------- */
+
+    .recent-designs {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+    .recent-card img {
+        height: 190px;
+    }
+
+
+    /* ---------- Section Header ---------- */
+
+    .dashboard-page .section-header {
+        gap: 15px;
+    }
 }
 
+
+/* =========================================================
+   SMALL TABLET / LARGE PHONE
+   768px and below
+   ========================================================= */
 
 @media (max-width: 768px) {
 
     .dashboard-page {
-
-        padding:
-            25px 5% 50px;
-
+        padding: 95px 5% 55px;
     }
 
 
-    .dashboard-hero {
+    /* ---------- Hero ---------- */
 
+    .dashboard-hero {
         padding: 32px 26px;
 
         flex-direction: column;
-
         align-items: flex-start;
 
         gap: 20px;
 
+        border-radius: 28px;
     }
-
 
     .dashboard-hero h1 {
-
         font-size: 30px;
-
+        line-height: 1.2;
     }
-
 
     .dashboard-hero p {
-
         font-size: 14px;
-
+        line-height: 1.65;
     }
-
 
     .hero-icon {
-
         display: none;
-
     }
 
 
+    /* ---------- Hero Buttons ---------- */
+
     .hero-buttons {
+        width: 100%;
 
         flex-direction: column;
 
-        width: 100%;
-
+        gap: 12px;
     }
-
 
     .dashboard-page .primary-btn,
     .dashboard-page .secondary-btn {
 
         width: 100%;
 
+        text-align: center;
+
+        justify-content: center;
     }
 
 
-    .section-header {
-
-        align-items: flex-start;
-
-        gap: 15px;
-
-        flex-direction: column;
-
-    }
-
-
-    .section-header h2 {
-
-        font-size: 24px;
-
-    }
-
+    /* ---------- Statistics ---------- */
 
     .dashboard-stats {
 
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
 
+        gap: 15px;
+
+        margin-bottom: 40px;
     }
 
+    .stat-card {
+        padding: 21px;
+    }
+
+
+    /* ---------- Dashboard Sections ---------- */
+
+    .dashboard-section {
+        margin-top: 40px;
+    }
+
+
+    /* ---------- Section Header ---------- */
+
+    .dashboard-page .section-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        margin-bottom: 20px;
+    }
+
+    .dashboard-page .section-header h2 {
+        font-size: 24px;
+    }
+
+    .dashboard-page .section-header p {
+        font-size: 13px;
+    }
+
+
+    /* ---------- View All ---------- */
+
+    .dashboard-page .view-all-btn {
+        align-self: flex-start;
+    }
+
+
+    /* ---------- Quick Actions ---------- */
 
     .quick-actions {
 
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
 
+        gap: 15px;
     }
 
+    .quick-card {
+        padding: 23px;
+    }
+
+
+    /* ---------- Recent Designs ---------- */
 
     .recent-designs {
 
-        grid-template-columns:
-            1fr;
+        grid-template-columns: 1fr;
 
+        gap: 18px;
     }
 
+    .recent-card img {
+        height: 210px;
+    }
+
+    .recent-content {
+        padding: 20px;
+    }
+
+    .recent-content h3 {
+        font-size: 18px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .recent-content p {
+        font-size: 13px;
+    }
 }
 
+
+/* =========================================================
+   MOBILE
+   600px and below
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .dashboard-page {
+        padding: 82px 18px 50px;
+    }
+
+
+    /* ---------- Hero ---------- */
+
+    .dashboard-hero {
+
+        padding: 28px 21px;
+
+        border-radius: 25px;
+
+        margin-bottom: 30px;
+    }
+
+    .welcome-text {
+        font-size: 11px;
+
+        letter-spacing: 1.2px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 27px;
+
+        letter-spacing: -0.8px;
+    }
+
+    .dashboard-hero p {
+        font-size: 13.5px;
+
+        line-height: 1.6;
+    }
+
+
+    /* ---------- Hero Buttons ---------- */
+
+    .hero-buttons {
+        margin-top: 22px;
+    }
+
+    .dashboard-page .primary-btn,
+    .dashboard-page .secondary-btn {
+
+        padding: 13px 20px;
+
+        font-size: 14px;
+    }
+
+
+    /* ---------- Statistics ---------- */
+
+    .dashboard-stats {
+
+        gap: 13px;
+
+        margin-bottom: 36px;
+    }
+
+    .stat-card {
+
+        padding: 18px;
+
+        gap: 14px;
+
+        border-radius: 21px;
+    }
+
+    .stat-icon {
+
+        width: 49px;
+        height: 49px;
+
+        min-width: 49px;
+
+        font-size: 21px;
+
+        border-radius: 15px;
+    }
+
+    .stat-card span {
+        font-size: 12px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+
+    /* ---------- Sections ---------- */
+
+    .dashboard-section {
+        margin-top: 34px;
+    }
+
+    .dashboard-page .section-header h2 {
+        font-size: 22px;
+    }
+
+
+    /* ---------- Quick Cards ---------- */
+
+    .quick-card {
+
+        padding: 20px;
+
+        border-radius: 22px;
+    }
+
+    .quick-icon {
+
+        width: 52px;
+        height: 52px;
+
+        font-size: 22px;
+
+        border-radius: 16px;
+    }
+
+    .quick-card h3 {
+
+        margin-top: 15px;
+
+        font-size: 17px;
+    }
+
+    .quick-card p {
+        font-size: 13px;
+    }
+
+
+    /* ---------- Recent Designs ---------- */
+
+    .recent-card {
+        border-radius: 23px;
+    }
+
+    .recent-card img {
+        height: 205px;
+    }
+
+    .recent-content {
+        padding: 18px;
+    }
+
+    .recent-content h3 {
+
+        font-size: 17px;
+
+        margin-bottom: 12px;
+    }
+
+    .recent-tags {
+        gap: 7px;
+    }
+
+    .recent-tags span {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONE
+   480px and below
+   ========================================================= */
 
 @media (max-width: 480px) {
 
     .dashboard-page {
-
-        padding:
-            20px 15px 45px;
-
+        padding: 78px 15px 45px;
     }
 
+
+    /* ---------- Hero ---------- */
 
     .dashboard-hero {
 
-        padding: 28px 22px;
+        padding: 25px 19px;
 
-        border-radius: 26px;
-
+        border-radius: 23px;
     }
-
 
     .dashboard-hero h1 {
-
-        font-size: 27px;
-
+        font-size: 25px;
     }
 
+    .dashboard-hero p {
+        font-size: 13px;
+    }
 
     .welcome-text {
-
-        font-size: 11px;
-
+        font-size: 10.5px;
     }
 
+
+    /* ---------- Statistics ---------- */
 
     .stat-card {
 
-        padding: 20px;
+        padding: 17px;
 
+        border-radius: 20px;
     }
-
 
     .stat-icon {
 
-        width: 50px;
-        height: 50px;
+        width: 47px;
+        height: 47px;
 
-        font-size: 22px;
+        min-width: 47px;
 
+        font-size: 20px;
     }
-
 
     .stat-card h2 {
-
-        font-size: 25px;
-
+        font-size: 23px;
     }
 
+
+    /* ---------- Section ---------- */
+
+    .dashboard-page .section-header h2 {
+        font-size: 21px;
+    }
+
+    .dashboard-page .section-header p {
+        font-size: 12.5px;
+    }
+
+
+    /* ---------- Recent Image ---------- */
+
+    .recent-card img {
+        height: 190px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONE
+   380px and below
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .dashboard-page {
+        padding: 76px 12px 40px;
+    }
+
+
+    /* ---------- Hero ---------- */
+
+    .dashboard-hero {
+
+        padding: 23px 17px;
+
+        border-radius: 21px;
+    }
+
+    .dashboard-hero h1 {
+
+        font-size: 23px;
+
+        line-height: 1.18;
+    }
+
+    .dashboard-hero p {
+        font-size: 12.5px;
+    }
+
+    .welcome-text {
+        font-size: 10px;
+    }
+
+
+    /* ---------- Buttons ---------- */
+
+    .dashboard-page .primary-btn,
+    .dashboard-page .secondary-btn {
+
+        padding: 12px 16px;
+
+        font-size: 13px;
+
+        min-height: 45px;
+    }
+
+
+    /* ---------- Statistics ---------- */
+
+    .stat-card {
+
+        padding: 15px;
+
+        gap: 12px;
+
+        border-radius: 18px;
+    }
+
+    .stat-icon {
+
+        width: 44px;
+        height: 44px;
+
+        min-width: 44px;
+
+        font-size: 19px;
+
+        border-radius: 14px;
+    }
+
+    .stat-card span {
+        font-size: 11px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+
+    /* ---------- Quick Cards ---------- */
 
     .quick-card {
 
-        padding: 23px;
+        padding: 18px;
 
+        border-radius: 19px;
     }
 
+    .quick-icon {
+
+        width: 48px;
+        height: 48px;
+
+        font-size: 20px;
+
+        border-radius: 14px;
+    }
+
+    .quick-card h3 {
+        font-size: 16px;
+    }
+
+    .quick-card p {
+        font-size: 12.5px;
+    }
+
+
+    /* ---------- Recent Designs ---------- */
 
     .recent-card {
-
-        border-radius: 24px;
-
+        border-radius: 20px;
     }
 
+    .recent-card img {
+        height: 175px;
+    }
+
+    .recent-content {
+        padding: 16px;
+    }
+
+    .recent-content h3 {
+        font-size: 16px;
+    }
+
+    .recent-content p {
+        font-size: 12px;
+    }
+
+    .recent-tags span {
+
+        font-size: 10.5px;
+
+        padding: 6px 9px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE LANDSCAPE
+   ========================================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .dashboard-page {
+        padding-top: 75px;
+    }
+
+
+    /* ---------- Hero ---------- */
+
+    .dashboard-hero {
+
+        flex-direction: row;
+
+        align-items: center;
+
+        padding: 25px 28px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 28px;
+    }
+
+    .hero-icon {
+
+        display: block;
+
+        font-size: 70px;
+    }
+
+
+    /* ---------- Buttons ---------- */
+
+    .hero-buttons {
+
+        flex-direction: row;
+
+        width: auto;
+    }
+
+    .dashboard-page .primary-btn,
+    .dashboard-page .secondary-btn {
+        width: auto;
+    }
+
+
+    /* ---------- Statistics ---------- */
+
+    .dashboard-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* ---------- Quick Actions ---------- */
+
+    .quick-actions {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* ---------- Recent Designs ---------- */
+
+    .recent-designs {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+   Prevent desktop hover movement on touch screens
+   ========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .dashboard-page .dashboard-hero:hover,
+    .dashboard-page .stat-card:hover,
+    .dashboard-page .quick-card:hover,
+    .dashboard-page .recent-card:hover {
+
+        transform: none;
+    }
+
+    .dashboard-page .recent-card img:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   Accessibility support
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-page .dashboard-hero,
+    .dashboard-page .stat-card,
+    .dashboard-page .quick-card,
+    .dashboard-page .recent-card,
+    .dashboard-page .recent-card img,
+    .dashboard-page .primary-btn,
+    .dashboard-page .secondary-btn,
+    .dashboard-page .view-all-btn,
+    .dashboard-page .hero-icon,
+    .dashboard-page .stat-icon,
+    .dashboard-page .quick-icon {
+
+        transition: none !important;
+    }
 }

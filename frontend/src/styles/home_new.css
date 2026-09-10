@@ -977,24 +977,887 @@ body {
   color: #94A3B8; 
   font-size: 13px; 
 }
+/* ========================================================================== 
+   RESPONSIVE ARCHITECTURE
+   Desktop design remains unchanged.
+   Mobile/tablet only adjusts spacing, stacking and sizing.
+   ========================================================================== */
 
-/* Responsive Rules */
-@media (max-width: 900px) {
-  .banner, 
-  .design-container, 
-  .why-container, 
-  .testimonial-container, 
-  .footer-container {
-    flex-direction: column;
-    grid-template-columns: 1fr;
+/* --------------------------------------------------------------------------
+   Large Tablet / Small Laptop
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+
+  .container {
+    max-width: 1180px;
+    padding: 22px;
   }
 
-  .left, .right {
+  .header {
+    padding: 10px 28px;
+  }
+
+  .logo {
+    width: 185px;
+    height: 60px;
+  }
+
+  .menu ul {
+    gap: 6px;
+  }
+
+  .menu a {
+    font-size: 14px;
+    padding: 9px 15px;
+  }
+
+  .login-btn {
+    padding: 9px 22px;
+    font-size: 14px;
+  }
+
+  .banner {
+    gap: 35px;
+  }
+
+  .left h2 {
+    font-size: 44px;
+  }
+
+  .main-image {
+    height: 400px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Tablet Landscape
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+
+  .container {
+    padding: 20px;
+  }
+
+  .header {
+    padding: 10px 22px;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    width: 165px;
+    height: 58px;
+  }
+
+  .menu ul {
+    gap: 3px;
+  }
+
+  .menu a {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+
+  .login-btn {
+    padding: 8px 17px;
+    font-size: 13px;
+  }
+
+  .banner {
+    gap: 28px;
+    padding: 35px 0 65px;
+  }
+
+  .left h2 {
+    font-size: 40px;
+  }
+
+  .left .bp {
+    font-size: 15px;
+  }
+
+  .main-image {
+    height: 360px;
+  }
+
+  .small {
+    height: 110px;
+  }
+
+  .featured-designs,
+  .why-us {
+    padding: 65px 0;
+  }
+
+  .featured-designs h2,
+  .why-us h2,
+  .testimonials h2 {
+    font-size: 34px;
+  }
+
+  .design-container {
+    gap: 20px;
+  }
+
+  .design-card img {
+    height: 210px;
+  }
+
+  .why-container {
+    gap: 20px;
+  }
+
+  .why-card {
+    padding: 35px 25px;
+  }
+
+  .testimonials {
+    padding: 65px 30px;
+  }
+
+  .testimonial-container {
+    gap: 18px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Tablet Portrait
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+
+  .container {
+    padding: 18px;
+  }
+
+  /* ---------- NAVBAR ---------- */
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 14px 20px 16px;
+    border-radius: 32px;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    width: 150px;
+    height: 55px;
+    margin: 0 auto;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  .menu ul {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .menu a {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+
+  .login-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .banner {
+    flex-direction: column;
+    gap: 35px;
+    padding: 30px 0 60px;
+  }
+
+  .left,
+  .right {
     flex: 1;
     width: 100%;
   }
 
+  .left {
+    text-align: center;
+  }
+
+  .left .tag {
+    margin-bottom: 20px;
+  }
+
+  .left h2 {
+    font-size: 42px;
+  }
+
+  .left .bp {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 650px;
+  }
+
+  .features {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .stats {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
   .main-image {
-    height: 320px;
+    height: 360px;
+  }
+
+  .small {
+    height: 115px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+
+  .design-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .why-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonial-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+
+  .container {
+    width: 100%;
+    padding: 15px;
+  }
+
+  /* ============================================================
+     MOBILE NAVBAR
+     Important: this fixes the 344px Galaxy Z Fold viewport.
+     ============================================================ */
+
+  .header {
+    width: 100%;
+    padding: 12px 14px 14px;
+    margin-bottom: 28px;
+    border-radius: 28px;
+    gap: 5px;
+  }
+
+  .logo {
+    width: 125px;
+    height: 52px;
+    margin: 0 auto 2px;
+  }
+
+  .menu {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .menu ul {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .menu li {
+    flex-shrink: 0;
+  }
+
+  .menu a {
+    font-size: 12px;
+    padding: 7px 8px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .login-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* Remove large desktop hover movement on mobile */
+  .menu a:hover {
+    transform: none;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .banner {
+    gap: 30px;
+    padding: 25px 0 50px;
+  }
+
+  .left .tag {
+    font-size: 10px;
+    padding: 8px 14px;
+    margin-bottom: 18px;
+    letter-spacing: 0.6px;
+  }
+
+  .left h2 {
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .left .bp {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .feature-card {
+    padding: 13px 17px;
+    border-radius: 18px;
+    font-size: 14px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 11px;
+    margin-bottom: 30px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+    padding: 14px 24px;
+    text-align: center;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 22px;
+  }
+
+  .stats > div {
+    padding: 14px 17px;
+    border-radius: 18px;
+  }
+
+  .stats h3 {
+    font-size: 27px;
+  }
+
+  .stats p {
+    font-size: 10px;
+  }
+
+  /* ---------- RIGHT IMAGE ---------- */
+
+  .right {
+    width: 100%;
+  }
+
+  .main-image {
+    width: 100%;
+    height: 300px;
+    border-radius: 26px;
+    border-width: 5px;
+  }
+
+  .small-images {
+    gap: 9px;
+  }
+
+  .small {
+    height: 85px;
+    border-radius: 17px;
+    border-width: 3px;
+  }
+
+  /* ---------- FEATURED DESIGNS ---------- */
+
+  .featured-designs,
+  .why-us {
+    padding: 55px 0;
+  }
+
+  .featured-designs h2,
+  .why-us h2,
+  .testimonials h2 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .section-text,
+  .why-text,
+  .testimonial-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .design-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .design-card img {
+    height: 220px;
+  }
+
+  .card-content {
+    padding: 22px;
+  }
+
+  /* ---------- WHY US ---------- */
+
+  .why-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .why-card {
+    padding: 30px 24px;
+    border-radius: 25px;
+  }
+
+  .why-card .icon {
+    width: 60px;
+    height: 60px;
+    font-size: 27px;
+    margin-bottom: 20px;
+  }
+
+  .why-card h3 {
+    font-size: 19px;
+  }
+
+  .why-card p {
+    font-size: 14px;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+
+  .testimonials {
+    padding: 50px 18px;
+    margin: 45px 0;
+    border-radius: 28px;
+  }
+
+  .testimonial-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .testimonial-card {
+    padding: 30px 22px;
+    border-radius: 24px;
+  }
+
+  /* ---------- CTA ---------- */
+
+  .start-container {
+    padding: 65px 22px;
+    border-radius: 28px;
+  }
+
+  .start-overlay h2 {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .start-text {
+    font-size: 14px;
+  }
+
+  .start-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .start-btn,
+  .explore-btn {
+    width: 100%;
+  }
+
+  /* ---------- FOOTER ---------- */
+
+  .footer {
+    padding: 45px 20px 28px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 25px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Small Mobile — 480px
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+
+  .container {
+    padding: 12px;
+  }
+
+  /* ---------- NAVBAR ---------- */
+
+  .header {
+    padding: 10px 10px 13px;
+    border-radius: 25px;
+    margin-bottom: 24px;
+  }
+
+  .logo {
+    width: 115px;
+    height: 48px;
+  }
+
+  .menu ul {
+    gap: 1px;
+  }
+
+  .menu a {
+    font-size: 11px;
+    padding: 7px 6px;
+  }
+
+  .login-btn {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .banner {
+    padding-top: 18px;
+  }
+
+  .left .tag {
+    font-size: 9px;
+    padding: 7px 12px;
+  }
+
+  .left h2 {
+    font-size: 29px;
+    letter-spacing: -0.8px;
+  }
+
+  .left .bp {
+    font-size: 13px;
+  }
+
+  .feature-card {
+    font-size: 13px;
+    padding: 12px 15px;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    font-size: 14px;
+    padding: 13px 20px;
+  }
+
+  .main-image {
+    height: 245px;
+    border-radius: 22px;
+  }
+
+  .small-images {
+    gap: 7px;
+  }
+
+  .small {
+    height: 70px;
+    border-radius: 14px;
+  }
+
+  .featured-designs h2,
+  .why-us h2,
+  .testimonials h2 {
+    font-size: 27px;
+  }
+
+  .design-card img {
+    height: 200px;
+  }
+
+  .card-content {
+    padding: 20px;
+  }
+
+  .start-overlay h2 {
+    font-size: 28px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Very Small Phones — 380px
+   Specifically protects 344px / 360px class devices.
+   -------------------------------------------------------------------------- */
+@media (max-width: 380px) {
+
+  .container {
+    padding: 10px;
+  }
+
+  /* ---------- NAVBAR ---------- */
+
+  .header {
+    padding: 9px 8px 11px;
+    border-radius: 23px;
+    margin-bottom: 22px;
+  }
+
+  .logo {
+    width: 105px;
+    height: 45px;
+  }
+
+  .menu ul {
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .menu a {
+    font-size: 10px;
+    padding: 6px 4px;
+  }
+
+  .login-btn {
+    font-size: 10px;
+    padding: 6px 7px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .left .tag {
+    font-size: 8.5px;
+    padding: 7px 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .left h2 {
+    font-size: 27px;
+  }
+
+  .left .bp {
+    font-size: 12.5px;
+  }
+
+  .feature-card {
+    font-size: 12.5px;
+    padding: 11px 13px;
+  }
+
+  .main-image {
+    height: 220px;
+  }
+
+  .small {
+    height: 62px;
+  }
+
+  .stats h3 {
+    font-size: 25px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Ultra Narrow — 350px
+   Exact protection for 344px viewport.
+   -------------------------------------------------------------------------- */
+@media (max-width: 350px) {
+
+  .header {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .logo {
+    width: 100px;
+    height: 43px;
+  }
+
+  .menu ul {
+    justify-content: center;
+    gap: 0;
+  }
+
+  .menu a {
+    font-size: 9.5px;
+    padding: 6px 3px;
+  }
+
+  .login-btn {
+    font-size: 9.5px;
+    padding: 6px 6px;
+  }
+
+  .left h2 {
+    font-size: 25px;
+  }
+
+  .main-image {
+    height: 205px;
+  }
+
+  .small-images {
+    gap: 5px;
+  }
+
+  .small {
+    height: 57px;
+    border-radius: 12px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Mobile Landscape
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) and (orientation: landscape) {
+
+  .header {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 18px;
+  }
+
+  .logo {
+    width: 125px;
+    height: 48px;
+    margin: 0;
+  }
+
+  .menu {
+    width: auto;
+    flex: 1;
+  }
+
+  .menu ul {
+    justify-content: flex-end;
+  }
+
+  .menu a {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+
+  .login-btn {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+
+  .banner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .left h2 {
+    font-size: 30px;
+  }
+
+  .left .bp {
+    font-size: 13px;
+  }
+
+  .main-image {
+    height: 260px;
+  }
+
+  .small {
+    height: 75px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Touch Devices
+   Prevent aggressive desktop hover movement on touch screens.
+   -------------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+
+  .logo:hover,
+  .feature-card:hover,
+  .primary-btn:hover,
+  .secondary-btn:hover,
+  .stats > div:hover,
+  .main-image:hover,
+  .small:hover,
+  .design-card:hover,
+  .why-card:hover,
+  .testimonial-card:hover,
+  .start-btn:hover,
+  .explore-btn:hover {
+    transform: none;
+  }
+
+  .design-card:hover img {
+    transform: none;
+  }
+
+  .menu a:hover {
+    transform: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Accessibility — Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

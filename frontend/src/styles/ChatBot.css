@@ -645,31 +645,244 @@
 
 }
 
+/* ==========================================
+   CHATBOT RESPONSIVE SYSTEM
+========================================== */
+
+
+/* ==========================================
+   TABLET / SMALL LAPTOP
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .chatbot-wrapper {
+        right: 22px;
+        bottom: 22px;
+    }
+
+    .chatbot-window {
+        width: 370px;
+        height: 530px;
+    }
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .chatbot-wrapper {
+        right: 20px;
+        bottom: 20px;
+    }
+
+    .chatbot-window {
+        width: 360px;
+        height: 520px;
+        margin-bottom: 14px;
+        border-radius: 22px;
+    }
+
+    .chatbot-header {
+        padding: 15px 16px;
+    }
+
+    .chatbot-messages {
+        padding: 16px;
+    }
+
+    .chatbot-input-area {
+        padding: 12px;
+    }
+
+}
+
 
 /* ==========================================
    MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .chatbot-wrapper {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .chatbot-window {
+
+        width: calc(100vw - 32px);
+
+        height: min(
+            72vh,
+            540px
+        );
+
+        max-height: calc(100vh - 105px);
+
+        margin-bottom: 12px;
+
+        border-radius: 20px;
+
+    }
+
+
+    .chatbot-toggle {
+
+        width: 58px;
+
+        height: 58px;
+
+        font-size: 25px;
+
+    }
+
+
+    .chatbot-header {
+
+        padding: 14px 15px;
+
+    }
+
+
+    .chatbot-avatar {
+
+        width: 40px;
+
+        height: 40px;
+
+        border-radius: 12px;
+
+        font-size: 21px;
+
+    }
+
+
+    .chatbot-title {
+
+        gap: 10px;
+
+    }
+
+
+    .chatbot-title h3 {
+
+        font-size: 14px;
+
+    }
+
+
+    .chatbot-title span {
+
+        font-size: 10.5px;
+
+    }
+
+
+    .chatbot-close {
+
+        width: 31px;
+
+        height: 31px;
+
+        font-size: 21px;
+
+    }
+
+
+    .chatbot-messages {
+
+        padding: 15px;
+
+    }
+
+
+    .message-bubble {
+
+        font-size: 13px;
+
+        line-height: 1.55;
+
+    }
+
+
+    .user-message .message-bubble {
+
+        max-width: 82%;
+
+    }
+
+
+    .bot-message .message-bubble {
+
+        width: 94%;
+
+        max-width: 94%;
+
+    }
+
+
+    .chatbot-input-area {
+
+        gap: 8px;
+
+        padding: 11px;
+
+    }
+
+
+    .chatbot-input-area input {
+
+        padding: 11px 12px;
+
+        font-size: 13px;
+
+    }
+
+
+    .chatbot-input-area button {
+
+        width: 43px;
+
+        height: 43px;
+
+        flex-shrink: 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
 ========================================== */
 
 @media (max-width: 600px) {
 
     .chatbot-wrapper {
 
-        right: 15px;
+        right: 14px;
 
-        bottom: 15px;
+        bottom: 14px;
 
     }
 
 
     .chatbot-window {
 
-        width:
-            calc(100vw - 30px);
+        width: calc(100vw - 28px);
 
-        height:
-            70vh;
+        height: 70vh;
 
-        max-height: 540px;
+        max-height: 530px;
+
+        margin-bottom: 10px;
+
+        border-radius: 19px;
 
     }
 
@@ -680,12 +893,608 @@
 
         height: 56px;
 
-        font-size: 25px;
+        font-size: 24px;
+
+    }
+
+
+    .chatbot-header {
+
+        padding: 13px 14px;
+
+    }
+
+
+    .chatbot-avatar {
+
+        width: 38px;
+
+        height: 38px;
+
+        font-size: 20px;
+
+    }
+
+
+    .chatbot-title h3 {
+
+        font-size: 13.5px;
+
+    }
+
+
+    .chatbot-title span {
+
+        font-size: 10px;
+
+    }
+
+
+    .chatbot-messages {
+
+        padding: 13px;
+
+    }
+
+
+    .chatbot-welcome {
+
+        padding: 40px 18px;
+
+    }
+
+
+    .welcome-icon {
+
+        width: 54px;
+
+        height: 54px;
+
+        border-radius: 16px;
+
+        font-size: 26px;
+
+    }
+
+
+    .chatbot-welcome h4 {
+
+        font-size: 17px;
+
+    }
+
+
+    .chatbot-welcome p {
+
+        font-size: 12.5px;
+
+    }
+
+
+    .message-bubble {
+
+        padding: 11px 13px;
+
+        font-size: 12.8px;
+
+    }
+
+
+    .user-message .message-bubble {
+
+        max-width: 85%;
+
+    }
+
+
+    .bot-message .message-bubble {
+
+        width: 96%;
+
+        max-width: 96%;
+
+    }
+
+
+    .message-bubble h1 {
+
+        font-size: 17px;
+
+    }
+
+
+    .message-bubble h2 {
+
+        font-size: 15px;
+
+    }
+
+
+    .message-bubble h3 {
+
+        font-size: 13.5px;
+
+    }
+
+
+    .message-bubble table {
+
+        font-size: 11.5px;
+
+        display: block;
+
+        overflow-x: auto;
+
+    }
+
+
+    .message-bubble th,
+
+    .message-bubble td {
+
+        padding: 7px 8px;
+
+        white-space: nowrap;
+
+    }
+
+
+    .chatbot-input-area {
+
+        padding: 10px;
+
+    }
+
+
+    .chatbot-input-area input {
+
+        padding: 10px 11px;
+
+        border-radius: 12px;
+
+    }
+
+
+    .chatbot-input-area button {
+
+        width: 42px;
+
+        height: 42px;
+
+        border-radius: 11px;
+
+        font-size: 17px;
 
     }
 
 }
 
+
+/* ==========================================
+   VERY SMALL PHONES
+========================================== */
+
+@media (max-width: 480px) {
+
+    .chatbot-wrapper {
+
+        right: 12px;
+
+        bottom: 12px;
+
+    }
+
+
+    .chatbot-window {
+
+        width: calc(100vw - 24px);
+
+        height: 68vh;
+
+        max-height: 500px;
+
+        border-radius: 18px;
+
+    }
+
+
+    .chatbot-toggle {
+
+        width: 54px;
+
+        height: 54px;
+
+        font-size: 23px;
+
+    }
+
+
+    .chatbot-header {
+
+        padding: 12px;
+
+    }
+
+
+    .chatbot-title {
+
+        gap: 8px;
+
+    }
+
+
+    .chatbot-avatar {
+
+        width: 36px;
+
+        height: 36px;
+
+        border-radius: 11px;
+
+        font-size: 19px;
+
+    }
+
+
+    .chatbot-title h3 {
+
+        font-size: 13px;
+
+    }
+
+
+    .chatbot-title span {
+
+        font-size: 9.5px;
+
+    }
+
+
+    .chatbot-close {
+
+        width: 29px;
+
+        height: 29px;
+
+        font-size: 20px;
+
+    }
+
+
+    .chatbot-messages {
+
+        padding: 11px;
+
+    }
+
+
+    .chat-message {
+
+        margin-bottom: 10px;
+
+    }
+
+
+    .message-bubble {
+
+        padding: 10px 12px;
+
+        font-size: 12.5px;
+
+    }
+
+
+    .user-message .message-bubble {
+
+        max-width: 88%;
+
+    }
+
+
+    .bot-message .message-bubble {
+
+        width: 97%;
+
+        max-width: 97%;
+
+    }
+
+
+    .chatbot-input-area {
+
+        gap: 7px;
+
+        padding: 9px;
+
+    }
+
+
+    .chatbot-input-area input {
+
+        padding: 10px;
+
+        font-size: 12px;
+
+    }
+
+
+    .chatbot-input-area button {
+
+        width: 40px;
+
+        height: 40px;
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL PHONES
+========================================== */
+
+@media (max-width: 380px) {
+
+    .chatbot-wrapper {
+
+        right: 10px;
+
+        bottom: 10px;
+
+    }
+
+
+    .chatbot-window {
+
+        width: calc(100vw - 20px);
+
+        height: 66vh;
+
+        max-height: 470px;
+
+        border-radius: 16px;
+
+    }
+
+
+    .chatbot-toggle {
+
+        width: 51px;
+
+        height: 51px;
+
+        font-size: 22px;
+
+    }
+
+
+    .chatbot-header {
+
+        padding: 10px;
+
+    }
+
+
+    .chatbot-avatar {
+
+        width: 34px;
+
+        height: 34px;
+
+        font-size: 18px;
+
+    }
+
+
+    .chatbot-title h3 {
+
+        font-size: 12px;
+
+    }
+
+
+    .chatbot-title span {
+
+        font-size: 9px;
+
+    }
+
+
+    .chatbot-messages {
+
+        padding: 9px;
+
+    }
+
+
+    .chatbot-welcome {
+
+        padding: 30px 12px;
+
+    }
+
+
+    .chatbot-welcome h4 {
+
+        font-size: 16px;
+
+    }
+
+
+    .chatbot-welcome p {
+
+        font-size: 12px;
+
+    }
+
+
+    .message-bubble {
+
+        padding: 9px 10px;
+
+        font-size: 12px;
+
+    }
+
+
+    .message-bubble h1 {
+
+        font-size: 16px;
+
+    }
+
+
+    .message-bubble h2 {
+
+        font-size: 14px;
+
+    }
+
+
+    .message-bubble h3 {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE LANDSCAPE
+========================================== */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .chatbot-wrapper {
+
+        right: 14px;
+
+        bottom: 12px;
+
+    }
+
+
+    .chatbot-window {
+
+        width: 360px;
+
+        height: calc(100vh - 80px);
+
+        max-height: 430px;
+
+        margin-bottom: 9px;
+
+    }
+
+
+    .chatbot-toggle {
+
+        width: 52px;
+
+        height: 52px;
+
+        font-size: 23px;
+
+    }
+
+
+    .chatbot-header {
+
+        padding: 10px 13px;
+
+    }
+
+
+    .chatbot-messages {
+
+        padding: 11px 13px;
+
+    }
+
+
+    .chatbot-welcome {
+
+        padding: 20px 15px;
+
+    }
+
+
+    .chatbot-input-area {
+
+        padding: 9px;
+
+    }
+
+}
+
+
+/* ==========================================
+   TOUCH DEVICES
+========================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .chatbot-toggle:hover {
+
+        transform: none;
+
+        box-shadow:
+            0 12px 30px
+            rgba(79, 69, 180, 0.30);
+
+    }
+
+
+    .chatbot-close:hover {
+
+        transform: none;
+
+        background:
+            rgba(255,255,255,0.70);
+
+    }
+
+
+    .chatbot-input-area button:hover:not(:disabled) {
+
+        transform: none;
+
+        box-shadow: none;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .chatbot-toggle,
+    .chatbot-close,
+    .chatbot-input-area button {
+
+        transition: none;
+
+    }
+
+
+    .typing span {
+
+        animation: none;
+
+        opacity: 0.6;
+
+        transform: none;
+
+    }
+
+}
 
 .message-bubble p {
     margin: 0 0 10px;

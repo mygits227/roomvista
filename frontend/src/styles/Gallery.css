@@ -293,22 +293,700 @@
     font-size: 16px;
     font-weight: 600;
 }
+/* =========================================================
+   RESPONSIVE DESIGN
+   GALLERY PAGE — ALL VIEWPORT PERSPECTIVES
+========================================================= */
 
-/* ==========================================
-   MOBILE
-========================================== */
 
-@media(max-width: 600px) {
+/* =========================================================
+   LARGE DESKTOP
+   1440px and above
+========================================================= */
+
+@media (min-width: 1440px) {
+
     .gallery-page {
-        padding: 90px 20px 40px;
+        padding-left: 9%;
+        padding-right: 9%;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .gallery-image-box {
+        height: 245px;
+    }
+
+    .gallery-details {
+        padding: 24px 25px 26px;
+    }
+
+    .gallery-header h1 {
+        font-size: 46px;
+    }
+
+    .gallery-header p {
+        font-size: 19px;
+    }
+}
+
+
+/* =========================================================
+   LAPTOP / DESKTOP
+   1200px and below
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .gallery-page {
+        padding: 90px 5% 55px;
+    }
+
+    .gallery-header {
+        margin-bottom: 42px;
+    }
+
+    .gallery-header h1 {
+        font-size: 40px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .gallery-image-box {
+        height: 220px;
+    }
+
+    .gallery-details {
+        padding: 20px 21px 23px;
+    }
+
+    .gallery-details h2 {
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
+
+    .gallery-info {
+        gap: 8px;
+    }
+
+    .gallery-info span {
+        padding: 6px 10px;
+        font-size: 12.5px;
+    }
+
+    .gallery-description {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   TABLET LANDSCAPE
+   1024px and below
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .gallery-page {
+        padding: 85px 4% 50px;
+    }
+
+    .gallery-header {
+        margin-bottom: 38px;
+    }
+
+    .gallery-header h1 {
+        font-size: 38px;
+    }
+
+    .gallery-header p {
+        font-size: 17px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .gallery-image-box {
+        height: 235px;
+    }
+
+    .gallery-details {
+        padding: 21px 22px 24px;
+    }
+
+    .gallery-details h2 {
+        font-size: 22px;
+    }
+
+    .gallery-info span {
+        font-size: 13px;
+    }
+
+    .gallery-description {
+        font-size: 13.5px;
+    }
+
+    .pagination {
+        margin-top: 40px;
+    }
+}
+
+
+/* =========================================================
+   TABLET PORTRAIT
+   900px and below
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .gallery-page {
+        padding: 80px 30px 50px;
+    }
+
+    .gallery-header {
+        margin-bottom: 35px;
+    }
+
+    .gallery-header h1 {
+        font-size: 36px;
+        letter-spacing: -0.7px;
+    }
+
+    .gallery-header p {
+        font-size: 16px;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .gallery-card {
+        border-radius: 20px;
+    }
+
+    .gallery-image-box {
+        height: 220px;
+    }
+
+    .gallery-details {
+        padding: 19px 20px 22px;
+    }
+
+    .gallery-details h2 {
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    .gallery-info {
+        gap: 7px;
+        margin-bottom: 15px;
+    }
+
+    .gallery-info span {
+        padding: 6px 9px;
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    .gallery-description {
+        padding: 12px 13px 12px 15px;
+        font-size: 13px;
+    }
+
+    .pagination {
+        gap: 14px;
+        margin: 38px 0 25px;
+    }
+
+    .pagination button {
+        padding: 11px 20px;
+        font-size: 14px;
+    }
+
+    .pagination span {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   768px and below
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .gallery-page {
+        min-height: 100vh;
+        padding: 75px 22px 45px;
+    }
+
+    .gallery-header {
+        margin-bottom: 32px;
+    }
+
+    .gallery-header h1 {
+        font-size: 33px;
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .gallery-header p {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        max-width: 620px;
+        margin: 0 auto;
+    }
+
+    .gallery-card {
+        width: 100%;
+        border-radius: 22px;
+    }
+
+    .gallery-image-box {
+        height: 270px;
+    }
+
+    .gallery-details {
+        padding: 22px 22px 24px;
+    }
+
+    .gallery-details h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    /*
+       Keep information chips in rows on tablet/mobile.
+       This prevents the card from becoming unnecessarily tall.
+    */
+    .gallery-info {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .gallery-info span {
+        padding: 7px 10px;
+        font-size: 12.5px;
+    }
+
+    .gallery-description {
+        font-size: 13.5px;
+        line-height: 1.6;
+        padding: 13px 14px 13px 16px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .pagination button {
+        padding: 11px 20px;
+        min-width: 105px;
+    }
+
+    .pagination span {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    /*
+       Background/card images remain properly fitted.
+       object-fit: cover prevents distortion.
+    */
+    .gallery-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+
+/* =========================================================
+   MOBILE PORTRAIT
+   600px and below
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .gallery-page {
+        padding: 70px 17px 40px;
+    }
+
+    .gallery-header {
+        margin-bottom: 28px;
+    }
+
+    .gallery-header h1 {
+        font-size: 30px;
+        letter-spacing: -0.6px;
+    }
+
+    .gallery-header p {
+        font-size: 14px;
+        line-height: 1.55;
+        padding: 0 5px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-card {
+        border-radius: 19px;
+    }
+
+    .gallery-image-box {
+        height: 235px;
+    }
+
+    .gallery-details {
+        padding: 19px 18px 21px;
+    }
+
+    .gallery-details h2 {
+        font-size: 20px;
+        line-height: 1.3;
+        margin-bottom: 14px;
+    }
+
+    .gallery-info {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 15px;
+    }
+
+    .gallery-info span {
+        padding: 6px 9px;
+        font-size: 11.5px;
+        border-radius: 8px;
+        white-space: normal;
+    }
+
+    .gallery-description {
+        padding: 12px 12px 12px 14px;
+        font-size: 12.5px;
+        line-height: 1.55;
+        border-left-width: 3px;
+    }
+
+    .gallery-description::before {
+        font-size: 9px;
+        letter-spacing: 0.9px;
+    }
+
+    .gallery-message {
+        padding: 40px 15px;
+    }
+
+    .gallery-message h3 {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .pagination {
+        width: 100%;
+        margin: 32px 0 20px;
+        gap: 9px;
+    }
+
+    .pagination button {
+        padding: 10px 15px;
+        min-width: 95px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .pagination span {
+        padding: 9px 12px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   480px and below
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .gallery-page {
+        padding: 65px 13px 35px;
+    }
+
+    .gallery-header {
+        margin-bottom: 25px;
+    }
+
+    .gallery-header h1 {
+        font-size: 27px;
+        line-height: 1.2;
+    }
+
+    .gallery-header p {
+        font-size: 13.5px;
+    }
+
+    .gallery-grid {
+        gap: 17px;
+    }
+
+    .gallery-card {
+        border-radius: 17px;
+    }
+
+    .gallery-image-box {
+        height: 210px;
+    }
+
+    .gallery-details {
+        padding: 17px 15px 18px;
+    }
+
+    .gallery-details h2 {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .gallery-info {
+        gap: 6px;
+        margin-bottom: 13px;
+    }
+
+    .gallery-info span {
+        padding: 5px 8px;
+        font-size: 11px;
+        border-radius: 8px;
+    }
+
+    .gallery-description {
+        padding: 11px 11px 11px 13px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .gallery-description::before {
+        margin-bottom: 4px;
+        font-size: 8.5px;
+    }
+
+    .pagination {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 260px;
+        margin: 30px auto 15px;
+        gap: 9px;
+    }
+
+    .pagination button,
+    .pagination span {
+        width: 100%;
+        text-align: center;
+    }
+
+    .pagination button {
+        padding: 11px 14px;
+    }
+
+    .pagination span {
+        order: -1;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   380px and below
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .gallery-page {
+        padding: 60px 10px 30px;
+    }
+
+    .gallery-header h1 {
+        font-size: 25px;
+    }
+
+    .gallery-header p {
+        font-size: 13px;
+    }
+
+    .gallery-grid {
+        gap: 15px;
+    }
+
+    .gallery-image-box {
+        height: 190px;
+    }
+
+    .gallery-details {
+        padding: 15px 13px 16px;
+    }
+
+    .gallery-details h2 {
+        font-size: 17px;
+    }
+
+    .gallery-info span {
+        font-size: 10.5px;
+        padding: 5px 7px;
+    }
+
+    .gallery-description {
+        font-size: 11.5px;
+        padding: 10px 10px 10px 12px;
+    }
+
+    .pagination {
+        max-width: 230px;
+    }
+
+    .pagination button,
+    .pagination span {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE LANDSCAPE
+   Prevent oversized images on short screens
+========================================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .gallery-page {
+        padding-top: 55px;
+        padding-bottom: 35px;
+    }
+
+    .gallery-header {
+        margin-bottom: 28px;
     }
 
     .gallery-header h1 {
         font-size: 32px;
     }
 
-    .gallery-info {
-        flex-direction: column;
-        gap: 8px;
+    .gallery-header p {
+        font-size: 14px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .gallery-image-box {
+        height: 190px;
+    }
+
+    .gallery-details {
+        padding: 17px 18px 19px;
+    }
+
+    .gallery-details h2 {
+        font-size: 19px;
+    }
+
+    .gallery-info span {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .gallery-description {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+   Prevent sticky hover effects on phones/tablets
+========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .gallery-card:hover {
+        transform: none;
+
+        box-shadow:
+            0 12px 30px rgba(61, 75, 110, 0.08),
+            0 2px 8px rgba(108, 99, 232, 0.04);
+
+        border-color: rgba(169, 194, 232, 0.65);
+    }
+
+    .gallery-card:hover .gallery-image {
+        transform: none;
+        filter: none;
+    }
+
+    .gallery-info span:hover {
+        transform: none;
+    }
+
+    .pagination button:hover:not(:disabled) {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-card,
+    .gallery-image,
+    .gallery-info span,
+    .pagination button {
+        transition: none !important;
+    }
+
+    .gallery-card:hover {
+        transform: none;
+    }
+
+    .gallery-card:hover .gallery-image {
+        transform: none;
+    }
+
+    .gallery-info span:hover {
+        transform: none;
+    }
+
+    .pagination button:hover:not(:disabled) {
+        transform: none;
     }
 }

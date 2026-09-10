@@ -30,7 +30,7 @@ console.log("Database Connection Ready");
 //     apiKey: process.env.OPENROUTER_API_KEY,
 //     baseURL: "https://openrouter.ai/api/v1",
 //     defaultHeaders: {     
-//         "HTTP-Referer": "http://localhost:3000",  
+//         "HTTP-Referer": "https://zealous-possibility-production-b1ef.up.railway.app",  
 //         "X-Title": "My Chatbot", 
 //      },    
 // });
@@ -50,7 +50,7 @@ const openai = new OpenAI({
     baseURL: "https://openrouter.ai/api/v1",
 
     defaultHeaders: {
-        "HTTP-Referer": "http://localhost:3000",
+        "HTTP-Referer": "https://zealous-possibility-production-b1ef.up.railway.app",
         "X-Title": "RoomVista",
     },
 });
@@ -1128,13 +1128,11 @@ app.post("/save-design", async (req, res) => {
 
         }
 
-
         // ==========================================
         // COPY ADMIN DESIGN FOR USER
         // ==========================================
 
         const sql = `
-
             INSERT INTO room_design
             (
                 user_id,
@@ -1144,13 +1142,11 @@ app.post("/save-design", async (req, res) => {
                 budget,
                 wall_color,
                 description,
-                room_image
+                room_image,
+                created_date
             )
-
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())
         `;
-
 
         await db.query(sql, [
 
@@ -2070,6 +2066,8 @@ app.get("/my-account/:user_id", async (req, res) => {
 
 });
 app.use("/uploads",express.static("uploads"));
-app.listen(3000, () => {
-    console.log("Server is running on port 3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });

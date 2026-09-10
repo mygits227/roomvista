@@ -3,13 +3,26 @@
 .app-layout {
     min-height: 100vh;
     display: flex;
-    background: linear-gradient(135deg, #F8FAFF 0%, #F3F7FF 35%, #EEF2FA 100%);
+
+    background:
+        linear-gradient(
+            135deg,
+            #F8FAFF 0%,
+            #F3F7FF 35%,
+            #EEF2FA 100%
+        );
 }
 
-/* ================= SIDEBAR ================= */
+
+/* =========================================================
+   DESKTOP SIDEBAR
+   Existing desktop appearance preserved
+========================================================= */
+
 .app-sidebar {
     width: 250px;
     min-height: 100vh;
+
     position: sticky;
     top: 0;
     height: 100vh;
@@ -18,8 +31,6 @@
     flex-direction: column;
 
     padding: 2px 15px;
-
-    /* overflow: hidden; */
 
     background: linear-gradient(
         180deg,
@@ -31,25 +42,40 @@
 
     box-shadow:
         inset -1px 0 0 rgba(108, 99, 232, 0.08);
+
+    z-index: 1000;
+
+    transition:
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.35s ease;
 }
+
+
 /* ================= SIDEBAR LOGO ================= */
 
 .sidebar-logo {
     width: 100%;
     height: 100px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 8px 0 25px;
-    border-bottom: 1.4px solid rgba(169, 194, 232, 0.8);
+
+    border-bottom:
+        1.4px solid rgba(169, 194, 232, 0.8);
 }
 
 .sidebar-logo img {
     max-width: 190px;
     max-height: 75px;
+
     width: auto;
     height: auto;
+
     object-fit: contain;
+
     transition: transform 0.3s ease;
 }
 
@@ -57,68 +83,107 @@
     transform: scale(1.04);
 }
 
+
 /* ================= NAVIGATION ================= */
+
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: p3x;
+
+    gap: 3px;
+
     margin-top: 10px;
+
     flex: 1;
+
     overflow: visible;
 }
+
+
 /* ================= LINKS ================= */
 
 .sidebar-nav a {
     padding: 15px 18px;
+
     border-radius: 12px;
+
     text-decoration: none;
+
     color: #53637d;
+
     font-size: 16px;
     font-weight: 600;
-    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
 }
+
 
 /* ================= HOVER ================= */
 
 .sidebar-nav a:hover {
     background: rgba(108, 99, 232, 0.08);
+
     color: #171B3D;
+
     transform: translateX(5px);
 }
+
 
 /* ================= ACTIVE PAGE ================= */
 
 .sidebar-nav a.active {
     color: #FFFFFF;
-    background: linear-gradient(135deg, #171B3D 0%, #35317A 45%, #6C63E8 100%);
-    border: 1px solid rgba(108, 99, 232, 0.18);
-    box-shadow: 0 10px 24px rgba(108, 99, 232, 0.18);
+
+    background:
+        linear-gradient(
+            135deg,
+            #171B3D 0%,
+            #35317A 45%,
+            #6C63E8 100%
+        );
+
+    border:
+        1px solid rgba(108, 99, 232, 0.18);
+
+    box-shadow:
+        0 10px 24px rgba(108, 99, 232, 0.18);
 }
 
-/* ==========================================
+
+/* =========================================================
    SIDEBAR LOGOUT
-========================================== */
+========================================================= */
 
 .sidebar-logout {
     flex-shrink: 0;
+
     margin-top: 10px;
 
     width: 100%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 8px;
 
     padding: 14px 18px;
 
-    border: 1px solid rgba(169, 194, 232, 0.8);
+    border:
+        1px solid rgba(169, 194, 232, 0.8);
+
     border-radius: 14px;
 
-    background: linear-gradient(
-        180deg,
-        #FFFFFF,
-        #F4F6FF
-    );
+    background:
+        linear-gradient(
+            180deg,
+            #FFFFFF,
+            #F4F6FF
+        );
 
     color: #171B3D;
 
@@ -126,23 +191,623 @@
     font-weight: 600;
 
     cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
+
 .sidebar-logout:hover {
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #FFFFFF, #F3F1FF);
-    border-color: rgba(108, 99, 232, 0.3);
-    box-shadow: 0 8px 25px rgba(108, 99, 232, 0.12);
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFFFFF,
+            #F3F1FF
+        );
+
+    border-color:
+        rgba(108, 99, 232, 0.3);
+
+    box-shadow:
+        0 8px 25px rgba(108, 99, 232, 0.12);
 }
 
 .sidebar-logout:active {
     transform: translateY(0);
 }
 
-/* ================= MAIN CONTENT ================= */
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
 
 .app-main {
     flex: 1;
+
     min-width: 0;
     min-height: 100vh;
+
     overflow-x: hidden;
+}
+
+
+/* =========================================================
+   MOBILE TOP BAR
+   Hidden on desktop
+========================================================= */
+
+.mobile-topbar {
+    display: none;
+}
+
+
+/* =========================================================
+   SIDEBAR CLOSE BUTTON
+   Hidden on desktop
+========================================================= */
+
+.sidebar-close {
+    display: none;
+}
+
+
+/* =========================================================
+   SIDEBAR OVERLAY
+   Hidden on desktop
+========================================================= */
+
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* =========================================================
+   LARGE TABLET
+   Sidebar remains available but gets slightly tighter
+========================================================= */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+
+    .app-sidebar {
+        width: 225px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .sidebar-logo img {
+        max-width: 170px;
+    }
+
+    .sidebar-nav a {
+        padding: 14px 15px;
+        font-size: 15px;
+    }
+
+    .sidebar-logout {
+        font-size: 17px;
+    }
+}
+
+
+/* =========================================================
+   TABLET / MOBILE
+   Sidebar becomes OFF-CANVAS
+========================================================= */
+
+@media (max-width: 900px) {
+
+    /* ---------- Mobile top navigation ---------- */
+
+    .mobile-topbar {
+        position: fixed;
+
+        top: 12px;
+        left: 14px;
+        right: 14px;
+
+        height: 64px;
+
+        display: flex;
+        align-items: center;
+
+        z-index: 1100;
+
+        padding: 8px 14px;
+
+        border:
+            1px solid rgba(255, 255, 255, 0.95);
+
+        border-radius: 20px;
+
+        background:
+            linear-gradient(
+                120deg,
+                rgba(255,255,255,0.82),
+                rgba(231,224,255,0.88),
+                rgba(218,239,255,0.82)
+            );
+
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+
+        box-shadow:
+            0 12px 30px rgba(108, 92, 231, 0.16),
+            inset 0 0 18px rgba(255,255,255,0.8);
+    }
+
+
+    /* ---------- Hamburger ---------- */
+
+    .hamburger-btn {
+        width: 46px;
+        height: 46px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        flex-direction: column;
+
+        justify-content: center;
+        align-items: center;
+
+        gap: 5px;
+
+        border: none;
+        border-radius: 14px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #171B3D,
+                #35317A
+            );
+
+        cursor: pointer;
+
+        box-shadow:
+            0 7px 18px rgba(23, 27, 61, 0.2);
+
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .hamburger-btn span {
+        display: block;
+
+        width: 20px;
+        height: 2px;
+
+        border-radius: 10px;
+
+        background: #FFFFFF;
+
+        transition:
+            transform 0.25s ease,
+            opacity 0.25s ease;
+    }
+
+    .hamburger-btn:hover {
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 10px 24px rgba(108, 99, 232, 0.3);
+    }
+
+
+    /* ---------- Mobile logo ---------- */
+
+    .mobile-logo {
+        width: auto;
+        height: 45px;
+
+        max-width: 150px;
+
+        object-fit: contain;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    /* ---------- Sidebar ---------- */
+
+    .app-sidebar {
+
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: min(290px, 82vw);
+
+        height: 100vh;
+        min-height: 100vh;
+
+        padding:
+            14px 15px 18px;
+
+        transform: translateX(-105%);
+
+        transition:
+            transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+
+        box-shadow:
+            12px 0 40px rgba(14, 23, 38, 0.14);
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        overscroll-behavior: contain;
+
+        z-index: 1200;
+    }
+
+
+    /* ---------- Open sidebar ---------- */
+
+    .app-sidebar.sidebar-open {
+        transform: translateX(0);
+
+        box-shadow:
+            18px 0 50px rgba(14, 23, 38, 0.2);
+    }
+
+
+    /* ---------- Close button ---------- */
+
+    .sidebar-close {
+        position: absolute;
+
+        top: 16px;
+        right: 15px;
+
+        width: 38px;
+        height: 38px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid rgba(108, 99, 232, 0.15);
+
+        border-radius: 12px;
+
+        background:
+            rgba(255,255,255,0.8);
+
+        color: #171B3D;
+
+        font-size: 26px;
+        line-height: 1;
+
+        cursor: pointer;
+
+        z-index: 5;
+
+        transition:
+            transform 0.2s ease,
+            background 0.2s ease;
+    }
+
+    .sidebar-close:hover {
+        transform: rotate(90deg);
+
+        background:
+            rgba(108, 99, 232, 0.1);
+    }
+
+
+    /* ---------- Sidebar logo ---------- */
+
+    .sidebar-logo {
+        height: 105px;
+
+        padding:
+            5px 45px 18px 0;
+
+        flex-shrink: 0;
+    }
+
+    .sidebar-logo img {
+        max-width: 170px;
+        max-height: 70px;
+    }
+
+
+    /* ---------- Navigation ---------- */
+
+    .sidebar-nav {
+        margin-top: 16px;
+
+        gap: 5px;
+
+        overflow: visible;
+    }
+
+    .sidebar-nav a {
+        padding: 14px 16px;
+
+        font-size: 15px;
+
+        min-height: 48px;
+
+        display: flex;
+        align-items: center;
+    }
+
+    .sidebar-nav a:hover {
+        transform: none;
+    }
+
+
+    /* ---------- Logout ---------- */
+
+    .sidebar-logout {
+        margin-top: 12px;
+
+        min-height: 50px;
+
+        font-size: 17px;
+    }
+
+
+    /* ---------- Overlay ---------- */
+
+    .sidebar-overlay {
+        position: fixed;
+
+        inset: 0;
+
+        display: block;
+
+        background:
+            rgba(14, 23, 38, 0.28);
+
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+
+        z-index: 1150;
+
+        animation:
+            overlayFadeIn 0.25s ease;
+    }
+
+    @keyframes overlayFadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+
+    /* ---------- Main content ---------- */
+
+    .app-main {
+        width: 100%;
+        min-width: 0;
+
+        padding-top: 0;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .mobile-topbar {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+
+        height: 60px;
+
+        border-radius: 18px;
+
+        padding:
+            7px 11px;
+    }
+
+    .hamburger-btn {
+        width: 44px;
+        height: 44px;
+
+        border-radius: 13px;
+    }
+
+    .mobile-logo {
+        height: 42px;
+        max-width: 135px;
+    }
+
+    .app-sidebar {
+        width: min(285px, 86vw);
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   Specifically handles widths around 344px
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .mobile-topbar {
+        left: 8px;
+        right: 8px;
+
+        height: 58px;
+
+        padding:
+            6px 9px;
+
+        border-radius: 17px;
+    }
+
+    .hamburger-btn {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 12px;
+    }
+
+    .hamburger-btn span {
+        width: 19px;
+    }
+
+    .mobile-logo {
+        height: 39px;
+        max-width: 125px;
+    }
+
+    .app-sidebar {
+        width: 280px;
+        max-width: 88vw;
+
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .sidebar-logo {
+        height: 98px;
+    }
+
+    .sidebar-logo img {
+        max-width: 155px;
+    }
+
+    .sidebar-nav a {
+        padding: 13px 14px;
+
+        font-size: 14px;
+
+        min-height: 46px;
+    }
+
+    .sidebar-logout {
+        padding: 12px 14px;
+
+        font-size: 16px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
+
+@media (max-width: 340px) {
+
+    .mobile-topbar {
+        left: 6px;
+        right: 6px;
+    }
+
+    .mobile-logo {
+        max-width: 115px;
+    }
+
+    .app-sidebar {
+        width: 270px;
+        max-width: 90vw;
+    }
+}
+
+
+/* =========================================================
+   LANDSCAPE PHONES
+========================================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .mobile-topbar {
+        height: 54px;
+    }
+
+    .hamburger-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mobile-logo {
+        height: 37px;
+    }
+
+    .sidebar-logo {
+        height: 82px;
+    }
+
+    .sidebar-logo img {
+        max-height: 58px;
+    }
+
+    .sidebar-nav {
+        margin-top: 8px;
+        gap: 2px;
+    }
+
+    .sidebar-nav a {
+        padding: 10px 14px;
+        min-height: 40px;
+    }
+
+    .sidebar-logout {
+        padding: 10px 14px;
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+   Avoid unwanted hover movement
+========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .sidebar-nav a:hover {
+        transform: none;
+    }
+
+    .sidebar-logout:hover {
+        transform: none;
+    }
+
+    .sidebar-logo img:hover {
+        transform: none;
+    }
+
+    .hamburger-btn:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app-sidebar,
+    .sidebar-nav a,
+    .sidebar-logout,
+    .hamburger-btn,
+    .sidebar-close {
+        transition: none !important;
+    }
+
+    .sidebar-overlay {
+        animation: none !important;
+    }
 }
