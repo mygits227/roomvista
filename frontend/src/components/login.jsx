@@ -76,7 +76,7 @@ function LoginPage() {
 
     try {
       const res = await axios.post(
-        "https://zealous-possibility-production-b1ef.up.railway.app/login",
+        "http://localhost:3000/login",
         user
       );
 

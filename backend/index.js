@@ -17,13 +17,29 @@ app.use(express.json());
 
 const db = mysql.createPool({
     host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+
+    ssl: {
+        minVersion: 'TLSv1.2'
+    },
+
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
-console.log("Database Connection Ready");
+db.getConnection()
+    .then(connection => {
+        console.log("TiDB Database Connected Successfully!");
 
+        connection.release();
+    })
+    .catch(error => {
+        console.error("TiDB Connection Failed:", error.message);
+    });
 // const OpenAI = require("openai");
 
 // const openai = new OpenAI({
@@ -49,10 +65,10 @@ const openai = new OpenAI({
     apiKey: process.env.OPENROUTER_API_KEY,
     baseURL: "https://openrouter.ai/api/v1",
 
-    defaultHeaders: {
-        "HTTP-Referer": "https://zealous-possibility-production-b1ef.up.railway.app",
-        "X-Title": "RoomVista",
-    },
+   defaultHeaders: {
+    "HTTP-Referer": process.env.APP_URL || "http://localhost:5173",
+    "X-Title": "RoomVista",
+},
 });
 
 app.post("/chat", async (req, res) => {
