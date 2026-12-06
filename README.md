@@ -90,7 +90,7 @@ Developed as a personal full-stack web development project.
 
 
 ### 1. Landing Page
-![Landing Page](screenshots/landing-page.png)
+![Landing Page](screenshots/landing.png)
 
 ### 2. Dashboard
 ![Dashboard](screenshots/dashboard.png)
@@ -99,7 +99,7 @@ Developed as a personal full-stack web development project.
 ![Create Design](screenshots/create-design.png)
 
 ### 4. My Designs
-![My Designs](screenshots/my-designs.png)
+![My Designs](screenshots/my-design.png)
 
 ### 5. Gallery
 ![Gallery](screenshots/gallery.png)
