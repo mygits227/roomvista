@@ -87,5 +87,19 @@ Developed as a personal full-stack web development project.
 </p>
 ## 📸 Project Preview
 
-### Landing Page
-![RoomVista Landing Page](screenshots/landing-page.png)
+
+
+### 1. Landing Page
+![Landing Page](screenshots/landing-page.png)
+
+### 2. Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 3. Create Design
+![Create Design](screenshots/create-design.png)
+
+### 4. My Designs
+![My Designs](screenshots/my-designs.png)
+
+### 5. Gallery
+![Gallery](screenshots/gallery.png)
