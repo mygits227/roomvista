@@ -85,3 +85,7 @@ Developed as a personal full-stack web development project.
 <p align="center">
   <strong>RoomVista – Bringing Interior Design Ideas to Life! 💜</strong>
 </p>
+## 📸 Project Preview
+
+### Landing Page
+![RoomVista Landing Page](screenshots/landing-page.png)
