@@ -76,7 +76,7 @@ function LoginPage() {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/login",
+        "https://roomvista-backend-51qd.onrender.com/login",
         user
       );
 

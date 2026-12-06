@@ -136,7 +136,7 @@ function RegisterPage() {
         };
 
         const res = await axios.post(
-            "https://zealous-possibility-production-b1ef.up.railway.app/register",
+            "https://roomvista-backend-51qd.onrender.com/register",
             user
         );
 

@@ -100,7 +100,7 @@ function BulkUpload() {
 
             const res = await axios.post(
 
-                "https://zealous-possibility-production-b1ef.up.railway.app/bulk-upload-rooms",
+                "https://roomvista-backend-51qd.onrender.com/bulk-upload-rooms",
 
                 {
 

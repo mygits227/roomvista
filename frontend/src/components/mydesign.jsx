@@ -37,7 +37,7 @@ function MyDesigns() {
             }
 
 
-            const response = await axios.get(`https://zealous-possibility-production-b1ef.up.railway.app/my-designs/${user_id}` );
+            const response = await axios.get(`https://roomvista-backend-51qd.onrender.com/my-designs/${user_id}` );
 
 
             console.log("My Designs:",response.data );
@@ -118,7 +118,7 @@ function MyDesigns() {
 
         const response = await axios.delete(
 
-            `https://zealous-possibility-production-b1ef.up.railway.app/delete-room/${room_id}`,
+            `https://roomvista-backend-51qd.onrender.com/delete-room/${room_id}`,
 
             {
 
@@ -274,7 +274,7 @@ function MyDesigns() {
                                         <img
 
                                             src={
-                                                `https://zealous-possibility-production-b1ef.up.railway.app/uploads/${roomItem.room_image}`
+                                                `https://roomvista-backend-51qd.onrender.com/uploads/${roomItem.room_image}`
                                             }
 
                                             alt={roomItem.room_name}

@@ -156,7 +156,7 @@ const validateForm = () => {
 
         const response = await axios.post(
 
-            "https://zealous-possibility-production-b1ef.up.railway.app/save-design",
+            "https://roomvista-backend-51qd.onrender.com/save-design",
 
             {
 
@@ -270,7 +270,7 @@ const submitHandler = async (e) => {
 
             const response = await axios.post(
 
-                "https://zealous-possibility-production-b1ef.up.railway.app/add-room",
+                "https://roomvista-backend-51qd.onrender.com/add-room",
 
                 formData,
 
@@ -315,7 +315,7 @@ const submitHandler = async (e) => {
 
             const response = await axios.post(
 
-                "https://zealous-possibility-production-b1ef.up.railway.app/find-room",
+                "https://roomvista-backend-51qd.onrender.com/find-room",
 
                 {
 
@@ -803,7 +803,7 @@ const submitHandler = async (e) => {
                                 >
 
                                     <img
-                                        src={`https://zealous-possibility-production-b1ef.up.railway.app/uploads/${roomItem.room_image}`}
+                                        src={`https://roomvista-backend-51qd.onrender.com/uploads/${roomItem.room_image}`}
                                         alt={roomItem.room_name}
                                         className="result-image"
                                     />

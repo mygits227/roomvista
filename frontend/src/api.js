@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://zealous-possibility-production-b1ef.up.railway.app"
+  baseURL: "https://roomvista-backend-51qd.onrender.com"
 });
 
 export default API;

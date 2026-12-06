@@ -47,7 +47,7 @@ function MyAccount() {
             const response =
                 await axios.get(
 
-                    `https://zealous-possibility-production-b1ef.up.railway.app/my-account/${user_id}`
+                    `https://roomvista-backend-51qd.onrender.com/my-account/${user_id}`
 
                 );
 

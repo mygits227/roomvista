@@ -54,7 +54,7 @@ function ChatBot() {
 
             const response = await axios.post(
 
-                "https://zealous-possibility-production-b1ef.up.railway.app/chat",
+                "https://roomvista-backend-51qd.onrender.com/chat",
 
                 {
                     message: userMessage
