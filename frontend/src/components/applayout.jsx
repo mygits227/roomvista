@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
-import ChatBot from "./ChatBot";
+import ChatBot from "./chatbot";
 import logo from "../assets/room-logo.png";
 import "../styles/applayout.css";
 
